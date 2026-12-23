@@ -1,0 +1,77 @@
+places:
+  - id: clinic
+    name: Doctor's Clinic
+    type: building
+    parent_id: null
+    rect: [23, 5, 6, 4]
+    properties:
+      open_hours: [420, 1140]
+  - id: clinic_lobby
+    name: Clinic Lobby
+    type: room
+    parent_id: clinic
+    rect: [23, 7, 3, 2]
+    properties: {}
+  - id: clinic_room_1
+    name: Clinic Room 1 (Medicine Store)
+    type: room
+    parent_id: clinic
+    rect: [23, 5, 3, 2]
+    properties: {}
+  - id: clinic_room_2
+    name: Clinic Room 2 (Patient Ward)
+    type: room
+    parent_id: clinic
+    rect: [26, 5, 3, 4]
+    properties: {}
+  - id: birch_cottage
+    name: Birch Cottage
+    type: building
+    parent_id: null
+    rect: [15, 5, 4, 4]
+    properties: {}
+  - id: maple_cottage
+    name: Maple Cottage
+    type: building
+    parent_id: null
+    rect: [7, 5, 4, 4]
+    properties: {}
+  - id: clover_house
+    name: Clover House
+    type: building
+    parent_id: null
+    rect: [46, 5, 4, 4]
+    properties: {}
+  - id: workshop
+    name: Engineer's Workshop
+    type: building
+    parent_id: null
+    rect: [37, 5, 5, 4]
+    properties:
+      open_hours: [480, 1080]
+  - id: cafe
+    name: Sunny Cup Cafe
+    type: building
+    parent_id: null
+    rect: [9, 14, 5, 4]
+    properties:
+      open_hours: [420, 1200]
+  - id: market
+    name: Amberbrook Market
+    type: outdoor
+    parent_id: null
+    rect: [7, 24, 13, 6]
+    properties:
+      open_hours: [420, 1140]
+  - id: town_square
+    name: Town Square
+    type: outdoor
+    parent_id: null
+    rect: [23, 13, 10, 7]
+    properties: {}
+  - id: park
+    name: Amberbrook Park
+    type: outdoor
+    parent_id: null
+    rect: [35, 19, 15, 11]
+    properties: {}

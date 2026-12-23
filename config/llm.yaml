@@ -1,0 +1,47 @@
+providers:
+  groq:
+    base_url: https://api.groq.com/openai/v1
+    api_key_env: GROQ_API_KEY
+    model: openai/gpt-oss-20b
+    limits:
+      rpm: 30
+      rpd: 14400
+      tpm: 6000
+      tpd: 500000
+    json_mode: true
+  gemini:
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai
+    api_key_env: GEMINI_API_KEY
+    model: gemini-3.8-flash
+    limits:
+      rpm: 15
+      rpd: 1500
+    json_mode: true
+  openrouter:
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    model: ${OPENROUTER_FREE_MODEL:-google/gemma-4-26b-a4b-it:free}
+    limits:
+      rpd: 50
+    json_mode: true
+  ollama:
+    base_url: http://localhost:11434/v1
+    model: qwen2.5:1.5b-instruct
+    limits:
+      concurrency: 1
+    json_mode: true
+
+routing:
+  dialogue: [groq, gemini, openrouter, ollama]
+  decision: [groq, gemini, openrouter, ollama]
+  npc_npc: [groq, gemini, openrouter, ollama]
+  planning: [groq, gemini, ollama]
+  summarise: [ollama, gemini]
+  importance: [ollama]
+  classify: [ollama]
+
+budget:
+  max_cloud_calls_per_sim_day: 150
+  max_cloud_tokens_per_sim_day: 250000
+  reserve_ratio_for_dialogue: 0.25
+  offline_catchup_max_calls: 20

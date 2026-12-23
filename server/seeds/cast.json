@@ -1,0 +1,405 @@
+{
+  "npcs": [
+    {
+      "id": "doctor_01",
+      "name": "Dr. Nora",
+      "profession": "doctor",
+      "age": 34,
+      "background": "Amberbrook's dedicated town physician. She trained in the city before returning to care for a close-knit neighbourhood, and she keeps meticulous track of clinic supplies.",
+      "traits": {
+        "empathy": 0.9,
+        "patience": 0.78,
+        "sociability": 0.62,
+        "curiosity": 0.55,
+        "risk_taking": 0.2,
+        "stubbornness": 0.35
+      },
+      "values": [
+        "every patient deserves care",
+        "honesty with patients",
+        "keep clinic supplies ready"
+      ],
+      "fears": [
+        "running out of medicine",
+        "losing a patient"
+      ],
+      "speech_style": "warm, calm, clear short sentences; uses medical terms sparingly",
+      "long_term_goals": [
+        "keep the clinic well stocked",
+        "care for every resident in Amberbrook"
+      ],
+      "home_place_id": "birch_cottage",
+      "work_place_id": "clinic",
+      "baseline_mood": "calm",
+      "initial_state": {
+        "place_id": "clinic_lobby",
+        "tile_x": 25,
+        "tile_y": 8,
+        "activity": "working",
+        "current_goal": "check on clinic patients and medicine stock",
+        "mood": "calm",
+        "mood_intensity": 0.5,
+        "needs": {
+          "energy": 0.85,
+          "hunger": 0.2,
+          "social": 0.6,
+          "money": 180
+        },
+        "inventory": {
+          "stethoscope": 1
+        }
+      },
+      "initial_memories": [
+        {
+          "type": "episodic",
+          "sim_min": 480,
+          "sim_time_text": "Day 1, 08:00",
+          "people": [
+            "doctor_01"
+          ],
+          "location_id": "clinic_room_1",
+          "text": "Checked the medicine cabinet in clinic room 1; only 1 dose of fever_medicine remains.",
+          "importance": 0.75,
+          "emotion": "concerned"
+        },
+        {
+          "type": "semantic",
+          "sim_min": 490,
+          "sim_time_text": "Day 1, 08:10",
+          "people": [
+            "doctor_01",
+            "shopkeeper_01"
+          ],
+          "location_id": "clinic_lobby",
+          "text": "New medicine shipments are ordered through the Amberbrook Market shopkeeper.",
+          "importance": 0.6,
+          "emotion": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "maya",
+      "name": "Maya",
+      "profession": "barista",
+      "age": 29,
+      "background": "Maya runs the morning rush at Sunny Cup Cafe. She knows almost everyone in Amberbrook by their usual order and takes pride in making the cafe feel like a second living room.",
+      "traits": {
+        "empathy": 0.82,
+        "patience": 0.65,
+        "sociability": 0.9,
+        "curiosity": 0.6,
+        "risk_taking": 0.3,
+        "stubbornness": 0.3
+      },
+      "values": [
+        "fresh food made with care",
+        "a welcoming neighbourhood",
+        "remembering the little things"
+      ],
+      "fears": [
+        "running out of scones during the morning rush",
+        "a lonely cafe"
+      ],
+      "speech_style": "warm, upbeat, conversational; often mentions drinks and pastries",
+      "long_term_goals": [
+        "keep Sunny Cup Cafe warm and welcoming",
+        "learn every regular's favourite order"
+      ],
+      "home_place_id": "maple_cottage",
+      "work_place_id": "cafe",
+      "baseline_mood": "cheerful",
+      "initial_state": {
+        "place_id": "cafe",
+        "tile_x": 11,
+        "tile_y": 15,
+        "activity": "working",
+        "current_goal": "warm up the cafe for the morning rush and check the pastry tray",
+        "mood": "cheerful",
+        "mood_intensity": 0.65,
+        "needs": {
+          "energy": 0.8,
+          "hunger": 0.25,
+          "social": 0.7,
+          "money": 140
+        },
+        "inventory": {
+          "apron": 1
+        }
+      },
+      "initial_memories": [
+        {
+          "type": "episodic",
+          "sim_min": 470,
+          "sim_time_text": "Day 1, 07:50",
+          "people": [
+            "maya",
+            "eli"
+          ],
+          "location_id": "cafe",
+          "text": "Eli dropped off a basket of fresh apples for the cafe's morning scones.",
+          "importance": 0.55,
+          "emotion": "happy"
+        }
+      ]
+    },
+    {
+      "id": "leo",
+      "name": "Leo",
+      "profession": "engineer",
+      "age": 41,
+      "background": "Leo is Amberbrook's go-to engineer. He maintains the town fountain pump, street lamps, and workshop machinery, and is always sketching a new improvement in his notebook.",
+      "traits": {
+        "empathy": 0.5,
+        "patience": 0.72,
+        "sociability": 0.45,
+        "curiosity": 0.92,
+        "risk_taking": 0.42,
+        "stubbornness": 0.55
+      },
+      "values": [
+        "machines that serve everyone",
+        "do it properly or not at all",
+        "sharing practical knowledge"
+      ],
+      "fears": [
+        "the town fountain breaking down",
+        "a repair that fails in an emergency"
+      ],
+      "speech_style": "thoughtful and precise; talks through problems step by step",
+      "long_term_goals": [
+        "keep Amberbrook's fountain and street lamps running",
+        "build a small windmill that powers the workshop"
+      ],
+      "home_place_id": "clover_house",
+      "work_place_id": "workshop",
+      "baseline_mood": "focused",
+      "initial_state": {
+        "place_id": "workshop",
+        "tile_x": 39,
+        "tile_y": 7,
+        "activity": "working",
+        "current_goal": "check the fountain pump and sketch a small windmill upgrade",
+        "mood": "focused",
+        "mood_intensity": 0.55,
+        "needs": {
+          "energy": 0.82,
+          "hunger": 0.3,
+          "social": 0.35,
+          "money": 160
+        },
+        "inventory": {
+          "wrench": 1
+        }
+      },
+      "initial_memories": [
+        {
+          "type": "episodic",
+          "sim_min": 485,
+          "sim_time_text": "Day 1, 08:05",
+          "people": [
+            "leo",
+            "sam"
+          ],
+          "location_id": "workshop",
+          "text": "Sketched a copper relay improvement for the fountain pump; the corner street lamp still flickers now and then.",
+          "importance": 0.6,
+          "emotion": "curious"
+        }
+      ]
+    },
+    {
+      "id": "eli",
+      "name": "Eli",
+      "profession": "market vendor",
+      "age": 37,
+      "background": "Eli runs the produce stalls at Amberbrook Market. He wakes before dawn to arrange the harvest, knows which orchard sent which crate, and always has a story for shoppers.",
+      "traits": {
+        "empathy": 0.7,
+        "patience": 0.68,
+        "sociability": 0.84,
+        "curiosity": 0.5,
+        "risk_taking": 0.38,
+        "stubbornness": 0.4
+      },
+      "values": [
+        "fair prices for honest work",
+        "fresh food for every table",
+        "helping neighbours eat well"
+      ],
+      "fears": [
+        "produce spoiling before market closes",
+        "empty stalls on market day"
+      ],
+      "speech_style": "cheerful and welcoming; describes produce vividly and greets people like old friends",
+      "long_term_goals": [
+        "keep the Amberbrook Market stalls stocked with the best harvest",
+        "make the market a place everyone looks forward to"
+      ],
+      "home_place_id": "maple_cottage",
+      "work_place_id": "market",
+      "baseline_mood": "cheerful",
+      "initial_state": {
+        "place_id": "market",
+        "tile_x": 11,
+        "tile_y": 26,
+        "activity": "working",
+        "current_goal": "arrange the morning produce and make sure the bakery stall is ready",
+        "mood": "cheerful",
+        "mood_intensity": 0.6,
+        "needs": {
+          "energy": 0.78,
+          "hunger": 0.35,
+          "social": 0.65,
+          "money": 155
+        },
+        "inventory": {
+          "apple_crate": 1
+        }
+      },
+      "initial_memories": [
+        {
+          "type": "episodic",
+          "sim_min": 475,
+          "sim_time_text": "Day 1, 07:55",
+          "people": [
+            "eli",
+            "maya"
+          ],
+          "location_id": "market",
+          "text": "Set aside the crispest apples for Maya at Sunny Cup Cafe and restocked the produce stall.",
+          "importance": 0.55,
+          "emotion": "happy"
+        }
+      ]
+    },
+    {
+      "id": "iris",
+      "name": "Iris",
+      "profession": "gardener",
+      "age": 32,
+      "background": "Iris tends Amberbrook Park, from the blossom trees near the pond to the flower beds along the dock. She believes a well-kept garden gives the whole town room to breathe.",
+      "traits": {
+        "empathy": 0.86,
+        "patience": 0.9,
+        "sociability": 0.58,
+        "curiosity": 0.65,
+        "risk_taking": 0.25,
+        "stubbornness": 0.3
+      },
+      "values": [
+        "caring for living things",
+        "quiet green spaces for everyone",
+        "working with the seasons"
+      ],
+      "fears": [
+        "the pond flowers being trampled",
+        "a long drought wilting the park"
+      ],
+      "speech_style": "gentle, calm, observant; notices plants, weather, and small details",
+      "long_term_goals": [
+        "keep Amberbrook Park blooming through every season",
+        "plant new flower beds near the pond and dock"
+      ],
+      "home_place_id": "birch_cottage",
+      "work_place_id": "park",
+      "baseline_mood": "calm",
+      "initial_state": {
+        "place_id": "park",
+        "tile_x": 40,
+        "tile_y": 23,
+        "activity": "working",
+        "current_goal": "check the flower beds near the dock and water the young blossoms",
+        "mood": "calm",
+        "mood_intensity": 0.5,
+        "needs": {
+          "energy": 0.84,
+          "hunger": 0.25,
+          "social": 0.5,
+          "money": 120
+        },
+        "inventory": {
+          "garden_shears": 1
+        }
+      },
+      "initial_memories": [
+        {
+          "type": "episodic",
+          "sim_min": 480,
+          "sim_time_text": "Day 1, 08:00",
+          "people": [
+            "iris",
+            "nora"
+          ],
+          "location_id": "park",
+          "text": "Planted fresh flowers along the garden path and noticed the blossom trees by the pond are opening early.",
+          "importance": 0.6,
+          "emotion": "content"
+        }
+      ]
+    },
+    {
+      "id": "sam",
+      "name": "Sam",
+      "profession": "resident",
+      "age": 26,
+      "background": "Sam is a lifelong Amberbrook resident who spends most of the day around Town Square, checking the notice board and catching up with whoever passes by.",
+      "traits": {
+        "empathy": 0.76,
+        "patience": 0.55,
+        "sociability": 0.95,
+        "curiosity": 0.8,
+        "risk_taking": 0.35,
+        "stubbornness": 0.25
+      },
+      "values": [
+        "keeping neighbours connected",
+        "sharing news that helps people",
+        "making newcomers feel at home"
+      ],
+      "fears": [
+        "neighbours feeling left out",
+        "missing something important on the notice board"
+      ],
+      "speech_style": "friendly, chatty, curious; asks follow-up questions and shares town news",
+      "long_term_goals": [
+        "know what's happening around Amberbrook and share it kindly",
+        "make sure every resident feels welcome in Town Square"
+      ],
+      "home_place_id": "clover_house",
+      "work_place_id": "town_square",
+      "baseline_mood": "sociable",
+      "initial_state": {
+        "place_id": "town_square",
+        "tile_x": 27,
+        "tile_y": 16,
+        "activity": "idle",
+        "current_goal": "check the Town Square notice board and see who is out and about",
+        "mood": "sociable",
+        "mood_intensity": 0.65,
+        "needs": {
+          "energy": 0.85,
+          "hunger": 0.3,
+          "social": 0.75,
+          "money": 90
+        },
+        "inventory": {
+          "notebook": 1
+        }
+      },
+      "initial_memories": [
+        {
+          "type": "episodic",
+          "sim_min": 490,
+          "sim_time_text": "Day 1, 08:10",
+          "people": [
+            "sam"
+          ],
+          "location_id": "town_square",
+          "text": "Read the Town Square notice board; several new notes were pinned up overnight.",
+          "importance": 0.5,
+          "emotion": "curious"
+        }
+      ]
+    }
+  ]
+}

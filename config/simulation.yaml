@@ -1,0 +1,34 @@
+clock:
+  sim_speed: 10.0           # sim minutes per real second during play
+  tick_interval_sec: 0.5
+  max_offline_sim_min: 4320 # 3 sim days cap on restart catch-up
+
+needs:
+  energy_decay_per_hour: 0.06
+  hunger_rise_per_hour: 0.04
+  social_decay_per_hour: 0.03
+  energy_low_threshold: 0.25
+  hunger_high_threshold: 0.70
+  social_low_threshold: 0.25
+
+memory:
+  recency_half_life_hours: 48.0
+  weights:
+    recency: 0.25
+    importance: 0.35
+    relevance: 0.40
+  recent_boost_hours: 2.0
+  recent_boost_amount: 0.10
+  top_k: 6
+
+personality:
+  max_trait_delta_per_event: 0.02
+  max_trait_delta_per_day: 0.05
+  mood_decay_per_hour: 0.08
+
+brain:
+  max_consecutive_failures: 2
+  dialogue_timeout_sec: 8.0
+  background_timeout_sec: 20.0
+  max_prompt_tokens: 2000
+  max_response_tokens: 600
