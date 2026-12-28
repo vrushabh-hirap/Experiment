@@ -14,6 +14,8 @@ BASE_IMPORTANCE: dict[str, float] = {
     "problem_observed": 0.70,
     "summary": 0.60,
     "dialogue_turn": 0.45,
+    "hearsay": 0.55,
+    "social_interaction": 0.35,
 }
 
 

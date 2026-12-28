@@ -1,0 +1,13 @@
+name: independent_intelligence
+description: >
+  Experiment 1 — Independent intelligence: same environment, 10 distinct
+  professions and personalities running for 2 simulated days without injected
+  emergencies. Measures autonomous planning, schedules, and social activity.
+days: 2
+start_sim_min: 540
+tick_size_min: 60
+inject_events: []
+player_dialogues: []
+assertions:
+  - type: object_working
+    object_id: hospital_supply_machine

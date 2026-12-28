@@ -3,10 +3,11 @@ providers:
     base_url: https://api.groq.com/openai/v1
     api_key_env: GROQ_API_KEY
     model: openai/gpt-oss-20b
+    reasoning_effort: low
     limits:
       rpm: 30
       rpd: 14400
-      tpm: 6000
+      tpm: 8000
       tpd: 500000
     json_mode: true
   gemini:

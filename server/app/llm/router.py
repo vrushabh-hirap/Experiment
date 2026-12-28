@@ -1,11 +1,12 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import time
 import uuid
 from collections import deque
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import TypeVar
 
 from pydantic import BaseModel
@@ -14,7 +15,7 @@ from sqlalchemy.orm import Session
 from app.brain.context_builder import PROMPT_VERSION
 from app.brain.parsers import parse_model_json
 from app.config import get_settings
-from app.db.models import LLMCall
+from app.db.models import LLMCall, ProviderUsage
 from app.llm.providers.base import LLMProvider, LLMResult, ProviderError
 from app.llm.providers.openai_compat import OpenAICompatProvider
 
@@ -56,6 +57,7 @@ class LLMRouter:
                     tier=tier,
                     api_key_env=cfg.get("api_key_env"),
                     json_mode=bool(cfg.get("json_mode", True)),
+                    reasoning_effort=cfg.get("reasoning_effort"),
                 )
                 if p.is_configured():
                     self.providers[name] = p
@@ -184,6 +186,72 @@ class LLMRouter:
             sim_usage[0] += 1
             sim_usage[1] += total_tokens
 
+    def _persist_cooldown(self, session: Session | None, provider: LLMProvider, retry_after_sec: int) -> None:
+        if session is None:
+            return
+        try:
+            usage_date = self._utc_day()
+            key = (provider.name, provider.model, usage_date)
+            row = session.get(ProviderUsage, key)
+            if row is None:
+                row = ProviderUsage(
+                    provider=provider.name,
+                    model=provider.model,
+                    usage_date=usage_date,
+                    requests=0,
+                    tokens_in=0,
+                    tokens_out=0,
+                )
+                session.add(row)
+            until_dt = datetime.now(timezone.utc) + timedelta(seconds=max(1, int(retry_after_sec)))
+            row.cooldown_until = until_dt.isoformat()
+            session.flush()
+        except Exception:
+            pass
+
+    def hydrate_from_db(self, session: Session) -> None:
+        """Load today's persisted usage and cooldowns from provider_usage."""
+        from sqlalchemy import select
+
+        usage_date = self._utc_day()
+        now_dt = datetime.now(timezone.utc)
+        now_mono = time.monotonic()
+        rows = list(session.scalars(select(ProviderUsage).where(ProviderUsage.usage_date == usage_date)))
+        for row in rows:
+            day_key = (row.provider, usage_date)
+            self._provider_day_usage[day_key] = [
+                int(row.requests or 0),
+                int(row.tokens_in or 0) + int(row.tokens_out or 0),
+            ]
+            if row.cooldown_until:
+                try:
+                    until_dt = datetime.fromisoformat(row.cooldown_until)
+                    rem = (until_dt - now_dt).total_seconds()
+                    if rem > 0:
+                        self._cooldowns[row.provider] = now_mono + rem
+                except ValueError:
+                    pass
+
+    def get_budget_status(self, sim_min: int) -> dict:
+        sim_day = int(sim_min) // 1440
+        cloud_calls, cloud_tokens = self._sim_day_usage.get(sim_day, [0, 0])
+        max_calls = int(self.budget.get("max_cloud_calls_per_sim_day", 150))
+        max_tokens = int(self.budget.get("max_cloud_tokens_per_sim_day", 250000))
+        reserve = float(self.budget.get("reserve_ratio_for_dialogue", 0.25))
+        return {
+            "sim_day": sim_day + 1,
+            "cloud_calls_used": cloud_calls,
+            "cloud_calls_limit": max_calls,
+            "cloud_calls_remaining": max(0, max_calls - cloud_calls),
+            "cloud_tokens_used": cloud_tokens,
+            "cloud_tokens_limit": max_tokens,
+            "cloud_tokens_remaining": max(0, max_tokens - cloud_tokens),
+            "dialogue_reserve_ratio": reserve,
+            "active_cooldowns": [
+                name for name in self.providers if self._is_in_cooldown(name)
+            ],
+        }
+
     def _log_call(
         self,
         session: Session | None,
@@ -227,6 +295,26 @@ class LLMRouter:
                 sim_min=sim_min,
             )
         )
+        try:
+            usage_date = self._utc_day()
+            key = (provider, model, usage_date)
+            row = session.get(ProviderUsage, key)
+            if row is None:
+                row = ProviderUsage(
+                    provider=provider,
+                    model=model,
+                    usage_date=usage_date,
+                    requests=0,
+                    tokens_in=0,
+                    tokens_out=0,
+                )
+                session.add(row)
+            row.requests = int(row.requests or 0) + 1
+            row.tokens_in = int(row.tokens_in or 0) + int(prompt_tokens or 0)
+            row.tokens_out = int(row.tokens_out or 0) + int(completion_tokens or 0)
+        except Exception:
+            # Usage ledger is best-effort; never fail an LLM call over accounting.
+            pass
         session.flush()
 
     async def generate_structured(
@@ -306,6 +394,7 @@ class LLMRouter:
                         self._cooldowns[provider_name] = (
                             time.monotonic() + err.retry_after_sec
                         )
+                        self._persist_cooldown(session, provider, err.retry_after_sec)
                     self._record_attempt(
                         provider, prompt_tokens=0, completion_tokens=0, sim_min=sim_min
                     )

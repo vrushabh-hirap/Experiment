@@ -9,6 +9,7 @@ from sqlalchemy import (
     MetaData,
     String,
     Text,
+    UniqueConstraint,
     text as sa_text,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
@@ -45,6 +46,7 @@ class NPC(Base):
     home_place_id: Mapped[str | None] = mapped_column(String, ForeignKey("places.id"), nullable=True)
     work_place_id: Mapped[str | None] = mapped_column(String, ForeignKey("places.id"), nullable=True)
     baseline_mood: Mapped[str] = mapped_column(String, server_default="neutral")
+    voice_id: Mapped[str | None] = mapped_column(String, nullable=True)
     created_at: Mapped[str | None] = mapped_column(
         String, server_default=sa_text("CURRENT_TIMESTAMP")
     )
@@ -217,8 +219,95 @@ class Run(Base):
     metrics_json: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
+class WorldObject(Base):
+    __tablename__ = "world_objects"
+    __table_args__ = (Index("idx_objects_place", "place_id"),)
+
+    id: Mapped[str] = mapped_column(String, primary_key=True)
+    name: Mapped[str] = mapped_column(String, nullable=False)
+    type: Mapped[str | None] = mapped_column(String, nullable=True)
+    place_id: Mapped[str | None] = mapped_column(String, ForeignKey("places.id"), nullable=True)
+    tile_x: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    tile_y: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    state_json: Mapped[str] = mapped_column(Text, nullable=False, server_default="{}")
+    owner_npc_id: Mapped[str | None] = mapped_column(String, nullable=True)
+    reserved_by: Mapped[str | None] = mapped_column(String, nullable=True)
+    reserved_until_sim_min: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    affordances_json: Mapped[str] = mapped_column(Text, nullable=False, server_default="[]")
+
+
+class Schedule(Base):
+    __tablename__ = "schedules"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    npc_id: Mapped[str] = mapped_column(
+        String, ForeignKey("npcs.id", ondelete="CASCADE"), nullable=False
+    )
+    day_type: Mapped[str] = mapped_column(String, server_default="all")
+    start_min: Mapped[int] = mapped_column(Integer, nullable=False)
+    end_min: Mapped[int] = mapped_column(Integer, nullable=False)
+    activity: Mapped[str] = mapped_column(String, nullable=False)
+    place_id: Mapped[str | None] = mapped_column(String, ForeignKey("places.id"), nullable=True)
+    priority: Mapped[int] = mapped_column(Integer, server_default="5")
+
+
 class SimMeta(Base):
     __tablename__ = "sim_meta"
 
     key: Mapped[str] = mapped_column(String, primary_key=True)
     value: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+
+class Knowledge(Base):
+    """A canonical fact believed by an NPC, with provenance and confidence."""
+
+    __tablename__ = "knowledge"
+    __table_args__ = (
+        UniqueConstraint("npc_id", "fact_key", name="uq_knowledge_npc_fact"),
+        Index("idx_knowledge_npc_conf", "npc_id", "confidence"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    npc_id: Mapped[str] = mapped_column(
+        String, ForeignKey("npcs.id", ondelete="CASCADE"), nullable=False
+    )
+    fact_key: Mapped[str] = mapped_column(String, nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=False)
+    category: Mapped[str] = mapped_column(String, server_default="general")
+    confidence: Mapped[float] = mapped_column(Float, server_default="0.9")
+    hops: Mapped[int] = mapped_column(Integer, server_default="0")
+    source_type: Mapped[str] = mapped_column(String, server_default="observation")
+    source_npc_id: Mapped[str | None] = mapped_column(String, nullable=True)
+    learned_sim_min: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    learned_time_text: Mapped[str | None] = mapped_column(String, nullable=True)
+    last_updated_sim_min: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    active: Mapped[int] = mapped_column(Integer, server_default="1")
+    event_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+
+
+class Promise(Base):
+    """A commitment made by one NPC to another, checked against world state."""
+
+    __tablename__ = "promises"
+    __table_args__ = (
+        Index("idx_promises_status_due", "status", "due_sim_min"),
+        Index("idx_promises_from", "from_npc_id"),
+        Index("idx_promises_to", "to_npc_id"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    from_npc_id: Mapped[str] = mapped_column(
+        String, ForeignKey("npcs.id", ondelete="CASCADE"), nullable=False
+    )
+    to_npc_id: Mapped[str | None] = mapped_column(
+        String, ForeignKey("npcs.id", ondelete="SET NULL"), nullable=True
+    )
+    task_key: Mapped[str] = mapped_column(String, nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=False)
+    object_id: Mapped[str | None] = mapped_column(String, nullable=True)
+    due_sim_min: Mapped[int] = mapped_column(Integer, nullable=False)
+    created_sim_min: Mapped[int] = mapped_column(Integer, nullable=False)
+    status: Mapped[str] = mapped_column(String, server_default="open")
+    resolved_sim_min: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    evidence_event_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    source_conversation_id: Mapped[int | None] = mapped_column(Integer, nullable=True)

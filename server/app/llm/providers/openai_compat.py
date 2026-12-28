@@ -20,6 +20,7 @@ class OpenAICompatProvider:
         tier: int,
         api_key_env: str | None = None,
         json_mode: bool = True,
+        reasoning_effort: str | None = None,
     ) -> None:
         self.name = name
         self.base_url = base_url.rstrip("/")
@@ -27,6 +28,7 @@ class OpenAICompatProvider:
         self.tier = tier
         self.api_key_env = api_key_env
         self.default_json_mode = json_mode
+        self.reasoning_effort = reasoning_effort
 
     def is_configured(self) -> bool:
         if not self.api_key_env:
@@ -58,6 +60,8 @@ class OpenAICompatProvider:
         }
         if json_mode and self.default_json_mode:
             payload["response_format"] = {"type": "json_object"}
+        if self.reasoning_effort:
+            payload["reasoning_effort"] = self.reasoning_effort
 
         t0 = time.perf_counter()
         try:

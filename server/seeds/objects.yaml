@@ -1,0 +1,150 @@
+objects:
+  - id: medicine_cabinet
+    name: Medicine Cabinet
+    type: cabinet
+    place_id: clinic_room_1
+    tile_x: 26
+    tile_y: 11
+    owner_npc_id: doctor_01
+    state:
+      open: false
+      stock:
+        fever_medicine: 1
+    affordances:
+      - verb: inspect
+      - verb: open
+      - verb: use
+
+  - id: hospital_supply_machine
+    name: Hospital Supply Machine
+    type: machine
+    place_id: clinic_lobby
+    tile_x: 28
+    tile_y: 11
+    owner_npc_id: doctor_01
+    state:
+      working: true
+      stock:
+        bandage: 5
+        fever_medicine: 0
+    affordances:
+      - verb: inspect
+      - verb: use
+      - verb: repair
+        requires_item: wrench
+        skill: engineer
+        duration_min: 30
+
+  - id: room_2_patient_bed
+    name: Room 2 Patient Bed
+    type: patient
+    place_id: clinic_room_2
+    tile_x: 30
+    tile_y: 11
+    owner_npc_id: doctor_01
+    state:
+      has_patient: true
+      condition: fever
+      treated: false
+      needs_item: fever_medicine
+    affordances:
+      - verb: inspect
+      - verb: treat
+
+  - id: workshop_bench
+    name: Engineer Workbench
+    type: machine
+    place_id: workshop
+    tile_x: 39
+    tile_y: 11
+    owner_npc_id: leo
+    state:
+      working: true
+      stock:
+        wrench: 1
+    affordances:
+      - verb: inspect
+      - verb: use
+
+  - id: market_counter
+    name: Market Supply Counter
+    type: cabinet
+    place_id: market
+    tile_x: 13
+    tile_y: 27
+    owner_npc_id: eli
+    state:
+      open: true
+      stock:
+        fever_medicine: 5
+        apples: 10
+    affordances:
+      - verb: inspect
+      - verb: use
+      - verb: order_stock
+
+  - id: cafe_kitchen_stove
+    name: Sunny Cup Kitchen Stove
+    type: machine
+    place_id: cafe
+    tile_x: 12
+    tile_y: 19
+    owner_npc_id: maya
+    state:
+      working: true
+      stock:
+        apples: 3
+        scones: 2
+    affordances:
+      - verb: inspect
+      - verb: cook
+
+  - id: park_crop_bed
+    name: Amberbrook Crop Bed
+    type: crop
+    place_id: park
+    tile_x: 40
+    tile_y: 22
+    owner_npc_id: iris
+    state:
+      stage: growing
+      growth_min: 0
+      harvest_every_min: 720
+      stock:
+        apples: 0
+    affordances:
+      - verb: inspect
+      - verb: harvest
+
+  - id: town_notice_board
+    name: Town Square Notice Board
+    type: board
+    place_id: town_square
+    tile_x: 26
+    tile_y: 17
+    owner_npc_id: journalist_01
+    state:
+      notes_count: 2
+      latest_headline: "Quiet morning in Amberbrook"
+    affordances:
+      - verb: inspect
+      - verb: post_note
+
+  - id: mechanic_garage_bay
+    name: Mechanic Garage Bay
+    type: machine
+    place_id: workshop
+    tile_x: 38
+    tile_y: 11
+    owner_npc_id: mechanic_01
+    state:
+      working: true
+      stock:
+        spare_part: 2
+    affordances:
+      - verb: inspect
+      - verb: use
+      - verb: repair
+        requires_item: wrench
+        skill: mechanic
+        duration_min: 30

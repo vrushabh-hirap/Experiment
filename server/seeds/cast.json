@@ -75,7 +75,8 @@
           "importance": 0.6,
           "emotion": "neutral"
         }
-      ]
+      ],
+      "voice_id": "bf_emma"
     },
     {
       "id": "maya",
@@ -140,7 +141,8 @@
           "importance": 0.55,
           "emotion": "happy"
         }
-      ]
+      ],
+      "voice_id": "af_heart"
     },
     {
       "id": "leo",
@@ -205,7 +207,8 @@
           "importance": 0.6,
           "emotion": "curious"
         }
-      ]
+      ],
+      "voice_id": "bm_george"
     },
     {
       "id": "eli",
@@ -270,7 +273,8 @@
           "importance": 0.55,
           "emotion": "happy"
         }
-      ]
+      ],
+      "voice_id": "am_adam"
     },
     {
       "id": "iris",
@@ -335,7 +339,8 @@
           "importance": 0.6,
           "emotion": "content"
         }
-      ]
+      ],
+      "voice_id": "af_sarah"
     },
     {
       "id": "sam",
@@ -399,7 +404,275 @@
           "importance": 0.5,
           "emotion": "curious"
         }
-      ]
+      ],
+      "voice_id": "am_michael"
+    },
+    {
+      "id": "mechanic_01",
+      "name": "Rafi",
+      "profession": "mechanic",
+      "age": 31,
+      "background": "Rafi repairs delivery carts, town bicycles, and auxiliary generators alongside Leo at the workshop. He respects sturdy tools and hates shortcuts that leave machines half-fixed.",
+      "traits": {
+        "empathy": 0.58,
+        "patience": 0.68,
+        "sociability": 0.52,
+        "curiosity": 0.78,
+        "risk_taking": 0.48,
+        "stubbornness": 0.5
+      },
+      "values": [
+        "reliable repairs that last",
+        "backing up Leo on big town jobs",
+        "keeping tools organized"
+      ],
+      "fears": [
+        "a delivery cart breaking down on market morning",
+        "missing a critical spare part"
+      ],
+      "speech_style": "direct, practical, friendly; uses short shop-talk phrases",
+      "long_term_goals": [
+        "keep every cart and engine in Amberbrook running smoothly",
+        "collaborate with Leo on the workshop windmill upgrade"
+      ],
+      "home_place_id": "clover_house",
+      "work_place_id": "workshop",
+      "baseline_mood": "focused",
+      "initial_state": {
+        "place_id": "workshop",
+        "tile_x": 38,
+        "tile_y": 11,
+        "activity": "working",
+        "current_goal": "inspect spare parts and oil the market delivery cart",
+        "mood": "focused",
+        "mood_intensity": 0.55,
+        "needs": {
+          "energy": 0.84,
+          "hunger": 0.28,
+          "social": 0.45,
+          "money": 150
+        },
+        "inventory": {
+          "wrench": 1,
+          "oil_can": 1
+        }
+      },
+      "initial_memories": [
+        {
+          "type": "semantic",
+          "sim_min": 480,
+          "sim_time_text": "Day 1, 08:00",
+          "people": [
+            "mechanic_01",
+            "leo"
+          ],
+          "location_id": "workshop",
+          "text": "Leo and I share the workshop workbench; if the hospital supply machine breaks, we coordinate repairs.",
+          "importance": 0.65,
+          "emotion": "neutral"
+        }
+      ],
+      "voice_id": "am_eric"
+    },
+    {
+      "id": "police_01",
+      "name": "Officer Arun",
+      "profession": "police",
+      "age": 38,
+      "background": "Officer Arun keeps Amberbrook safe and orderly. He patrols Town Square, checks on the market and clinic, and investigates any broken equipment or town disputes calmly.",
+      "traits": {
+        "empathy": 0.72,
+        "patience": 0.8,
+        "sociability": 0.6,
+        "curiosity": 0.65,
+        "risk_taking": 0.35,
+        "stubbornness": 0.45
+      },
+      "values": [
+        "fairness and calm order",
+        "protecting every resident",
+        "checking facts before acting"
+      ],
+      "fears": [
+        "an incident escalating before he arrives",
+        "false rumours causing town panic"
+      ],
+      "speech_style": "calm, measured, polite; asks clear verifying questions",
+      "long_term_goals": [
+        "keep Amberbrook peaceful and informed",
+        "respond promptly to any town incidents"
+      ],
+      "home_place_id": "birch_cottage",
+      "work_place_id": "town_square",
+      "baseline_mood": "calm",
+      "initial_state": {
+        "place_id": "town_square",
+        "tile_x": 28,
+        "tile_y": 17,
+        "activity": "working",
+        "current_goal": "patrol Town Square and check on the clinic and market",
+        "mood": "calm",
+        "mood_intensity": 0.5,
+        "needs": {
+          "energy": 0.86,
+          "hunger": 0.25,
+          "social": 0.55,
+          "money": 170
+        },
+        "inventory": {
+          "notebook": 1,
+          "whistle": 1
+        }
+      },
+      "initial_memories": [
+        {
+          "type": "episodic",
+          "sim_min": 485,
+          "sim_time_text": "Day 1, 08:05",
+          "people": [
+            "police_01",
+            "doctor_01"
+          ],
+          "location_id": "town_square",
+          "text": "Morning patrol around Town Square was quiet; Dr. Nora opened the clinic on time.",
+          "importance": 0.5,
+          "emotion": "calm"
+        }
+      ],
+      "voice_id": "bm_lewis"
+    },
+    {
+      "id": "teacher_01",
+      "name": "Ms. Clara",
+      "profession": "teacher",
+      "age": 36,
+      "background": "Ms. Clara teaches Amberbrook's neighbourhood classes around the park pavilion and Town Square. She encourages curiosity, practical skills, and looking out for one another.",
+      "traits": {
+        "empathy": 0.88,
+        "patience": 0.9,
+        "sociability": 0.74,
+        "curiosity": 0.82,
+        "risk_taking": 0.22,
+        "stubbornness": 0.3
+      },
+      "values": [
+        "patient learning for everyone",
+        "curiosity backed by evidence",
+        "kindness in community life"
+      ],
+      "fears": [
+        "students losing curiosity",
+        "misinformation spreading unchecked"
+      ],
+      "speech_style": "clear, encouraging, thoughtful; explains ideas simply",
+      "long_term_goals": [
+        "run engaging daily lessons in Amberbrook",
+        "help residents learn from local experts like Dr. Nora and Leo"
+      ],
+      "home_place_id": "maple_cottage",
+      "work_place_id": "park",
+      "baseline_mood": "calm",
+      "initial_state": {
+        "place_id": "park",
+        "tile_x": 39,
+        "tile_y": 22,
+        "activity": "working",
+        "current_goal": "prepare today's outdoor lesson notes near the park",
+        "mood": "calm",
+        "mood_intensity": 0.55,
+        "needs": {
+          "energy": 0.85,
+          "hunger": 0.22,
+          "social": 0.65,
+          "money": 145
+        },
+        "inventory": {
+          "lesson_book": 1
+        }
+      },
+      "initial_memories": [
+        {
+          "type": "episodic",
+          "sim_min": 495,
+          "sim_time_text": "Day 1, 08:15",
+          "people": [
+            "teacher_01",
+            "iris"
+          ],
+          "location_id": "park",
+          "text": "Iris offered to show today's class the blooming pond plants and herb beds.",
+          "importance": 0.5,
+          "emotion": "grateful"
+        }
+      ],
+      "voice_id": "bf_isabella"
+    },
+    {
+      "id": "journalist_01",
+      "name": "Zoya",
+      "profession": "journalist",
+      "age": 27,
+      "background": "Zoya writes Amberbrook's community bulletin pinned to the Town Square notice board. She listens closely, checks rumours across town, and asks sharp follow-up questions.",
+      "traits": {
+        "empathy": 0.66,
+        "patience": 0.52,
+        "sociability": 0.92,
+        "curiosity": 0.96,
+        "risk_taking": 0.58,
+        "stubbornness": 0.42
+      },
+      "values": [
+        "uncovering what is really happening",
+        "keeping the neighbourhood informed",
+        "tracking who said what and how sure they are"
+      ],
+      "fears": [
+        "missing a big town story",
+        "printing a rumour without checking sources"
+      ],
+      "speech_style": "energetic, inquisitive, concise; always follows up with who/why/when",
+      "long_term_goals": [
+        "publish accurate updates on the Town Square notice board",
+        "investigate any clinic, workshop, or market news"
+      ],
+      "home_place_id": "clover_house",
+      "work_place_id": "town_square",
+      "baseline_mood": "curious",
+      "initial_state": {
+        "place_id": "town_square",
+        "tile_x": 26,
+        "tile_y": 17,
+        "activity": "working",
+        "current_goal": "collect morning news from the market, clinic, and workshop",
+        "mood": "curious",
+        "mood_intensity": 0.7,
+        "needs": {
+          "energy": 0.88,
+          "hunger": 0.25,
+          "social": 0.8,
+          "money": 115
+        },
+        "inventory": {
+          "notebook": 1,
+          "pen": 1
+        }
+      },
+      "initial_memories": [
+        {
+          "type": "episodic",
+          "sim_min": 500,
+          "sim_time_text": "Day 1, 08:20",
+          "people": [
+            "journalist_01",
+            "sam"
+          ],
+          "location_id": "town_square",
+          "text": "Sam mentioned new notes on the notice board; I want to verify any news about the clinic and market today.",
+          "importance": 0.6,
+          "emotion": "curious"
+        }
+      ],
+      "voice_id": "af_bella"
     }
   ]
 }

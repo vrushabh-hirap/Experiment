@@ -8,15 +8,22 @@ from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select
 from sqlalchemy.exc import OperationalError
 
-from app.brain.loop import NPCBrain, Phase1WorldAdapter
+from app.brain.loop import NPCBrain
+from app.brain.triggers import PRIORITY_NORMAL
+from app.brain.world_adapter import DBWorldAdapter
+from app.communication.bundle import default_comm_services, set_session_services
 from app.db.models import Conversation, NPC, NPCState, SimMeta
 from app.db.session import get_db, get_write_lock
 from app.llm.router import LLMRouter
 from app.memory.importance import compute_importance
 from app.memory.store import MemoryStore
+from app.sim.engine import sim_engine
+from app.sim.runtime import sim_runtime
+from app.world.events import event_bus
+from app.world.scheduler import action_scheduler
 
 router = APIRouter(prefix="/api/dialogue", tags=["dialogue"])
-_world_adapter = Phase1WorldAdapter()
+_world_adapter = DBWorldAdapter()
 _router: LLMRouter | None = None
 
 
@@ -62,6 +69,39 @@ class DialogueMessageRequest(BaseModel):
 
 class DialogueEndRequest(BaseModel):
     session_id: int
+
+
+def _dispatch_dialogue_followup(
+    npc_id: str,
+    *,
+    next_intent: str | None,
+    observation: str,
+    delay_sec: float,
+    router: LLMRouter,
+) -> None:
+    """Hand a dialogue-triggered action chain to the single active scheduler.
+
+    Phase 3's SimRuntime owns autonomous follow-ups while the realtime loop is
+    enabled; the legacy Phase 2 chain is kept only for loop-disabled tests.
+    """
+    intent = (next_intent or "").strip()
+    if not intent:
+        action_scheduler.cancel(npc_id)
+        sim_engine.scheduler.cancel(npc_id)
+        return
+    if sim_runtime.is_enabled():
+        action_scheduler.cancel(npc_id)
+        sim_runtime.schedule_followup(
+            {
+                "npc_id": npc_id,
+                "trigger": "meaningful_completion",
+                "observation": f"Previous step: {observation}. Next intent: {intent}",
+                "priority": PRIORITY_NORMAL,
+                "delay_sec": delay_sec,
+            }
+        )
+    else:
+        action_scheduler.schedule(npc_id, delay_sec=delay_sec, router=router)
 
 
 def _get_sim_min(session) -> int:
@@ -126,6 +166,28 @@ def _resolve_npc(session, raw_id: str) -> NPC | None:
     return None
 
 
+def _chunk_reply(text: str, max_words: int = 5) -> list[str]:
+    words = text.strip().split()
+    if not words:
+        return []
+    return [" ".join(words[i : i + max_words]) for i in range(0, len(words), max_words)]
+
+
+def _turn_taking_animation(mood: str, action_taken) -> str:
+    if action_taken is not None and action_taken.action == "gesture" and action_taken.gesture:
+        return f"gesture_{action_taken.gesture}"
+    if action_taken is not None and action_taken.action == "move_to":
+        return "talk_point"
+    m = (mood or "neutral").strip().lower()
+    if m in {"happy", "cheerful", "grateful"}:
+        return "talk_happy"
+    if m in {"concerned", "worried", "anxious"}:
+        return "talk_concerned"
+    if m in {"curious", "focused"}:
+        return "talk_nod"
+    return "talk_calm"
+
+
 @router.post("/start")
 async def start_dialogue(req: DialogueStartRequest) -> dict:
     async with get_write_lock():
@@ -150,6 +212,9 @@ async def start_dialogue(req: DialogueStartRequest) -> dict:
                     "session_id": convo.id,
                     "npc_id": npc.id,
                     "npc_name": npc.name,
+                    "voice_id": npc.voice_id or "am_michael",
+                    "mood": state.mood,
+                    "animation": _turn_taking_animation(state.mood, None),
                 }
         except OperationalError as exc:
             raise HTTPException(
@@ -163,46 +228,117 @@ async def start_dialogue(req: DialogueStartRequest) -> dict:
 
 @router.post("/message")
 async def send_dialogue_message(req: DialogueMessageRequest) -> dict:
-    async with get_write_lock():
-        with get_db() as session:
-            convo = session.get(Conversation, req.session_id)
-            if convo is None:
-                raise HTTPException(status_code=404, detail="Dialogue session not found.")
-            if convo.ended_sim_min is not None:
-                raise HTTPException(status_code=400, detail="Dialogue session already ended.")
+    schedule_delay = 0.0
+    followup_intent: str | None = None
+    dialogue_observation = ""
+    try:
+        async with get_write_lock():
+            with get_db() as session:
+                convo = session.get(Conversation, req.session_id)
+                if convo is None:
+                    raise HTTPException(status_code=404, detail="Dialogue session not found.")
+                if convo.ended_sim_min is not None:
+                    raise HTTPException(status_code=400, detail="Dialogue session already ended.")
 
-            participants = json.loads(convo.participants_json or "[]")
-            npc_id = next((p for p in participants if p != "player"), None)
-            if not npc_id:
-                raise HTTPException(status_code=400, detail="Invalid conversation participants.")
+                participants = json.loads(convo.participants_json or "[]")
+                npc_id = next((p for p in participants if p != "player"), None)
+                if not npc_id:
+                    raise HTTPException(status_code=400, detail="Invalid conversation participants.")
 
-            sim_min = _advance_sim_min(session, 1)
-            transcript: list[dict] = json.loads(convo.transcript_json or "[]")
-            recent_turns = [f"{t['speaker']}: {t['text']}" for t in transcript[-6:]]
+                sim_min = _advance_sim_min(session, 1)
+                set_session_services(session, default_comm_services())
+                transcript: list[dict] = json.loads(convo.transcript_json or "[]")
+                recent_turns = [f"{t['speaker']}: {t['text']}" for t in transcript[-6:]]
 
-            text = req.text
-            brain = NPCBrain(get_router(), world_adapter=_world_adapter)
-            out = await brain.reply_to_player(
-                session,
-                npc_id=npc_id,
-                player_message=text,
-                recent_turns=recent_turns,
-                sim_min=sim_min,
-                total_timeout_sec=20.0,
-            )
+                text = req.text
+                brain = NPCBrain(get_router(), world_adapter=_world_adapter)
+                out = await brain.reply_to_player(
+                    session,
+                    npc_id=npc_id,
+                    player_message=text,
+                    recent_turns=recent_turns,
+                    sim_min=sim_min,
+                    total_timeout_sec=20.0,
+                )
 
-            transcript.append({"speaker": "player", "text": text, "sim_min": sim_min})
-            transcript.append({"speaker": npc_id, "text": out.reply, "sim_min": sim_min})
-            convo.transcript_json = json.dumps(transcript)
-            session.commit()
+                transcript.append({"speaker": "player", "text": text, "sim_min": sim_min})
+                transcript.append({"speaker": npc_id, "text": out.reply, "sim_min": sim_min})
+                convo.transcript_json = json.dumps(transcript)
+                session.commit()
 
-            return {
-                "reply": out.reply,
-                "action_taken": out.action_taken.model_dump() if out.action_taken else None,
-                "speech": {"text": out.reply, "mood": out.mood},
-                "provider": out.provider,
-                "used_fallback": out.used_fallback,
-            }
+                npc_row = session.get(NPC, npc_id)
+                voice_id = (npc_row.voice_id if npc_row and npc_row.voice_id else "am_michael")
+                animation = _turn_taking_animation(out.mood, out.action_taken)
+
+                response_body = {
+                    "reply": out.reply,
+                    "action_taken": out.action_taken.model_dump() if out.action_taken else None,
+                    "speech": {
+                        "text": out.reply,
+                        "mood": out.mood,
+                        "voice_id": voice_id,
+                        "animation": animation,
+                    },
+                    "voice_id": voice_id,
+                    "animation": animation,
+                    "provider": out.provider,
+                    "used_fallback": out.used_fallback,
+                    "learned_facts": list(getattr(out, "learned_facts", []) or []),
+                }
+                if out.action_taken is not None:
+                    state = session.get(NPCState, npc_id)
+                    if state is not None:
+                        schedule_delay = action_scheduler.delay_for_action(out.action_taken, state)
+                    followup_intent = out.action_taken.next_intent
+                    dialogue_observation = out.observation or ""
+    except BaseException:
+        _world_adapter.discard_pending_broadcasts()
+        raise
+
+    await _world_adapter.flush_broadcasts()
+
+    # Stream short phrase chunks over WS for snappy UI / TTS start.
+    chunks = _chunk_reply(response_body["reply"])
+    for idx, chunk in enumerate(chunks):
+        await event_bus.publish(
+            "dialogue_delta",
+            {
+                "session_id": req.session_id,
+                "npc_id": npc_id,
+                "seq": idx,
+                "delta": chunk,
+                "done": False,
+                "voice_id": response_body["voice_id"],
+                "mood": response_body["speech"]["mood"],
+                "animation": response_body["animation"],
+            },
+        )
+    await event_bus.publish(
+        "dialogue_delta",
+        {
+            "session_id": req.session_id,
+            "npc_id": npc_id,
+            "seq": len(chunks),
+            "delta": "",
+            "text": response_body["reply"],
+            "done": True,
+            "voice_id": response_body["voice_id"],
+            "mood": response_body["speech"]["mood"],
+            "animation": response_body["animation"],
+            "action_taken": response_body["action_taken"],
+        },
+    )
+
+    if out.action_taken is not None:
+        _dispatch_dialogue_followup(
+            npc_id,
+            next_intent=followup_intent,
+            observation=dialogue_observation,
+            delay_sec=schedule_delay,
+            router=get_router(),
+        )
+
+    return response_body
 
 
 @router.post("/end")
@@ -221,8 +357,16 @@ async def end_dialogue(req: DialogueEndRequest) -> dict:
             convo.ended_sim_min = sim_min
 
             transcript = json.loads(convo.transcript_json or "[]")
+            summary = ""
             if npc_id and transcript:
-                summary = f"Had a {len(transcript)//2}-turn conversation with the player."
+                turns = len(transcript) // 2
+                player_lines = [t["text"].strip() for t in transcript if t.get("speaker") == "player" and t.get("text")]
+                topic_hint = "; ".join(line[:80] for line in player_lines[:2])
+                summary = (
+                    f"Had a {turns}-turn conversation with the player about: {topic_hint}."
+                    if topic_hint
+                    else f"Had a {turns}-turn conversation with the player."
+                )
                 convo.summary = summary
                 MemoryStore().write(
                     session,
@@ -235,4 +379,4 @@ async def end_dialogue(req: DialogueEndRequest) -> dict:
                 )
 
             session.commit()
-            return {"ok": True}
+            return {"ok": True, "summary": summary}

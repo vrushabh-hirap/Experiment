@@ -7,28 +7,28 @@ FTS_STATEMENTS = [
     """
     CREATE VIRTUAL TABLE IF NOT EXISTS memories_fts USING fts5(
         text,
-        people,
+        people_json,
         content='memories',
         content_rowid='id'
     );
     """,
     """
     CREATE TRIGGER IF NOT EXISTS memories_ai AFTER INSERT ON memories BEGIN
-        INSERT INTO memories_fts(rowid, text, people)
+        INSERT INTO memories_fts(rowid, text, people_json)
         VALUES (new.id, new.text, new.people_json);
     END;
     """,
     """
     CREATE TRIGGER IF NOT EXISTS memories_ad AFTER DELETE ON memories BEGIN
-        INSERT INTO memories_fts(memories_fts, rowid, text, people)
+        INSERT INTO memories_fts(memories_fts, rowid, text, people_json)
         VALUES ('delete', old.id, old.text, old.people_json);
     END;
     """,
     """
-    CREATE TRIGGER IF NOT EXISTS memories_au AFTER UPDATE ON memories BEGIN
-        INSERT INTO memories_fts(memories_fts, rowid, text, people)
+    CREATE TRIGGER IF NOT EXISTS memories_au AFTER UPDATE OF text, people_json ON memories BEGIN
+        INSERT INTO memories_fts(memories_fts, rowid, text, people_json)
         VALUES ('delete', old.id, old.text, old.people_json);
-        INSERT INTO memories_fts(rowid, text, people)
+        INSERT INTO memories_fts(rowid, text, people_json)
         VALUES (new.id, new.text, new.people_json);
     END;
     """,

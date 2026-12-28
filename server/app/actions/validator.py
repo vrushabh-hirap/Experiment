@@ -125,23 +125,42 @@ def validate_action(
         raw_obj = decision.object or decision.target
         resolved = resolve_alias(raw_obj, world)
         if not resolved or resolved not in world.known_objects:
-            # Allow inspect on places/entities if known
-            if decision.action == "inspect" and resolved:
+            # Allow inspect on the current place or a nearby entity (e.g. the player).
+            if (
+                decision.action == "inspect"
+                and resolved
+                and (resolved == world.place_id or resolved in world.nearby_entities)
+            ):
                 updated.target = resolved
                 return ValidationResult(ok=True, decision=updated)
             return ValidationResult(
                 ok=False,
                 error=f"Unknown object '{raw_obj}' for {decision.action}.",
             )
+        if resolved not in world.nearby_entities:
+            return ValidationResult(
+                ok=False,
+                error=f"Object '{resolved}' is not nearby; move to it first.",
+            )
         updated.object = resolved
         updated.target = resolved
         if decision.action == "use_object":
             verb = (decision.use or "").strip().lower()
-            affordances = [a.lower() for a in world.known_objects[resolved].get("affordances", [])]
+            affordances = [str(a).lower() for a in world.known_objects[resolved].get("affordances", [])]
+            if verb and affordances and verb not in affordances:
+                # Accept unambiguous verb stems the model abbreviates, e.g.
+                # "order" -> "order_stock".
+                matches = [a for a in affordances if a.startswith(verb + "_")]
+                if len(matches) == 1:
+                    verb = matches[0]
             if not verb or (affordances and verb not in affordances):
+                supported = ", ".join(affordances) if affordances else "use"
                 return ValidationResult(
                     ok=False,
-                    error=f"Object '{resolved}' does not support use='{decision.use}'.",
+                    error=(
+                        f"Object '{resolved}' does not support use='{decision.use}'. "
+                        f"Supported uses: {supported}."
+                    ),
                 )
             updated.use = verb
         return ValidationResult(ok=True, decision=updated)
@@ -150,17 +169,49 @@ def validate_action(
         item = (decision.item or "").strip()
         raw_obj = decision.object or decision.target
         resolved_obj = resolve_alias(raw_obj, world) if raw_obj else None
-        if not item and not resolved_obj:
-            return ValidationResult(ok=False, error="'pick_up' requires an item or object.")
-        if resolved_obj and resolved_obj in world.known_objects:
-            stock = world.known_objects[resolved_obj].get("stock", {})
-            if item and stock.get(item, 0) <= 0:
+        if raw_obj and (not resolved_obj or resolved_obj not in world.known_objects):
+            return ValidationResult(
+                ok=False,
+                error=f"Unknown object '{raw_obj}' for pick_up.",
+            )
+        if not resolved_obj:
+            if not item:
+                return ValidationResult(ok=False, error="'pick_up' requires an item or object.")
+            nearby = sorted(
+                cid
+                for cid, obj in world.known_objects.items()
+                if cid in world.nearby_entities
+                and int(obj.get("stock", {}).get(item, 0)) > 0
+            )
+            if not nearby:
                 return ValidationResult(
                     ok=False,
-                    error=f"Item '{item}' is out of stock in '{resolved_obj}'.",
+                    error=f"No nearby object has '{item}' in stock.",
                 )
-            updated.object = resolved_obj
-        updated.item = item or resolved_obj
+            resolved_obj = nearby[0]
+        if resolved_obj not in world.nearby_entities:
+            return ValidationResult(
+                ok=False,
+                error=f"Object '{resolved_obj}' is not nearby; move to it first.",
+            )
+        stock = world.known_objects[resolved_obj].get("stock", {})
+        if not item:
+            stocked = sorted(k for k, v in stock.items() if int(v) > 0)
+            if len(stocked) == 1:
+                item = stocked[0]
+            else:
+                return ValidationResult(
+                    ok=False,
+                    error=f"'pick_up' requires an item name for '{resolved_obj}'.",
+                )
+        if int(stock.get(item, 0)) <= 0:
+            return ValidationResult(
+                ok=False,
+                error=f"Item '{item}' is out of stock in '{resolved_obj}'.",
+            )
+        updated.object = resolved_obj
+        updated.target = resolved_obj
+        updated.item = item
         return ValidationResult(ok=True, decision=updated)
 
     if decision.action == "give":
@@ -175,10 +226,13 @@ def validate_action(
         resolved = resolve_alias(decision.target, world)
         if not resolved:
             return ValidationResult(ok=False, error=f"Unknown target '{decision.target}' for give.")
-        if resolved not in world.nearby_entities and resolved != "player":
+        if resolved not in world.nearby_entities and resolved != "player" and resolved != world.place_id:
             return ValidationResult(
                 ok=False,
-                error=f"Target '{resolved}' is not nearby to receive '{item}'.",
+                error=(
+                    f"Target '{resolved}' is not nearby to receive '{item}'. "
+                    "Move closer to it first."
+                ),
             )
         updated.target = resolved
         updated.item = item

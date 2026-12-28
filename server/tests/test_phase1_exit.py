@@ -137,7 +137,7 @@ def test_dialogue_rest_endpoints(tmp_path, monkeypatch):
         health_body = health_resp.json()
         assert health_body["status"] == "ok"
         assert health_body["seeded"] is True
-        assert health_body["npcs"] == 6
+        assert health_body["npcs"] == 10
         assert health_body["sim_min"] == 540
 
         # All six frontend NPC ids resolve to seeded cast profiles.

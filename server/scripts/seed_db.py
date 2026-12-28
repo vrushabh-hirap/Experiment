@@ -12,7 +12,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.config import SERVER_ROOT, get_settings
 from app.db.fts import ensure_fts
-from app.db.models import Base, Memory, NPC, NPCState, Place, SimMeta
+from app.db.models import (
+    Base,
+    Knowledge,
+    Memory,
+    NPC,
+    NPCState,
+    Place,
+    Schedule,
+    SimMeta,
+    WorldObject,
+)
+from app.memory.store import format_sim_time
 from app.db.session import get_db, get_engine
 
 SEEDS_DIR = SERVER_ROOT / "seeds"
@@ -40,7 +51,8 @@ def seed_session(session: Session) -> None:
     if cast_file.exists():
         cast = json.loads(cast_file.read_text(encoding="utf-8"))
         for npc_data in cast.get("npcs", []):
-            if session.get(NPC, npc_data["id"]) is None:
+            existing_npc = session.get(NPC, npc_data["id"])
+            if existing_npc is None:
                 session.add(
                     NPC(
                         id=npc_data["id"],
@@ -56,8 +68,12 @@ def seed_session(session: Session) -> None:
                         home_place_id=npc_data.get("home_place_id"),
                         work_place_id=npc_data.get("work_place_id"),
                         baseline_mood=npc_data.get("baseline_mood", "neutral"),
+                        voice_id=npc_data.get("voice_id"),
                     )
                 )
+                session.flush()
+            elif not existing_npc.voice_id and npc_data.get("voice_id"):
+                existing_npc.voice_id = npc_data["voice_id"]
                 session.flush()
 
             if session.get(NPCState, npc_data["id"]) is None:
@@ -96,6 +112,82 @@ def seed_session(session: Session) -> None:
                             last_accessed_sim_min=mem["sim_min"],
                         )
                     )
+
+    objects_file = SEEDS_DIR / "objects.yaml"
+    if objects_file.exists():
+        obj_data = yaml.safe_load(objects_file.read_text(encoding="utf-8")) or {}
+        for o in obj_data.get("objects", []):
+            if session.get(WorldObject, o["id"]) is None:
+                session.add(
+                    WorldObject(
+                        id=o["id"],
+                        name=o["name"],
+                        type=o.get("type"),
+                        place_id=o.get("place_id"),
+                        tile_x=o.get("tile_x"),
+                        tile_y=o.get("tile_y"),
+                        state_json=json.dumps(o.get("state", {})),
+                        owner_npc_id=o.get("owner_npc_id"),
+                        affordances_json=json.dumps(o.get("affordances", [])),
+                    )
+                )
+        session.flush()
+
+    schedules_file = SEEDS_DIR / "schedules.yaml"
+    if schedules_file.exists():
+        sched_data = yaml.safe_load(schedules_file.read_text(encoding="utf-8")) or {}
+        for npc_id, entries in sched_data.get("schedules", {}).items():
+            if session.get(NPC, npc_id) is None:
+                continue
+            existing = session.query(Schedule).filter(Schedule.npc_id == npc_id).count()
+            if existing == 0:
+                for entry in entries:
+                    session.add(
+                        Schedule(
+                            npc_id=npc_id,
+                            day_type=entry.get("day_type", "all"),
+                            start_min=int(entry["start_min"]),
+                            end_min=int(entry["end_min"]),
+                            activity=entry["activity"],
+                            place_id=entry.get("place_id"),
+                            priority=int(entry.get("priority", 5)),
+                        )
+                    )
+        session.flush()
+
+    knowledge_file = SEEDS_DIR / "knowledge.yaml"
+    if knowledge_file.exists():
+        know_data = yaml.safe_load(knowledge_file.read_text(encoding="utf-8")) or {}
+        for k in know_data.get("knowledge", []):
+            npc_id = k.get("npc_id")
+            fact_key = k.get("fact_key")
+            if not npc_id or not fact_key or session.get(NPC, npc_id) is None:
+                continue
+            existing = (
+                session.query(Knowledge)
+                .filter(Knowledge.npc_id == npc_id, Knowledge.fact_key == fact_key)
+                .first()
+            )
+            if existing is not None:
+                continue
+            learned = int(k.get("learned_sim_min", 540))
+            session.add(
+                Knowledge(
+                    npc_id=npc_id,
+                    fact_key=fact_key,
+                    description=k.get("description") or fact_key,
+                    category=k.get("category", "general"),
+                    confidence=float(k.get("confidence", 0.95)),
+                    hops=int(k.get("hops", 0)),
+                    source_type=k.get("source_type", "observation"),
+                    source_npc_id=k.get("source_npc_id"),
+                    learned_sim_min=learned,
+                    learned_time_text=format_sim_time(learned),
+                    last_updated_sim_min=learned,
+                    active=1,
+                )
+            )
+        session.flush()
 
     defaults = {
         "sim_min": "540",

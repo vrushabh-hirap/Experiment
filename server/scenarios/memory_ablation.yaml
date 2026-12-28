@@ -1,0 +1,20 @@
+name: memory_ablation
+description: >
+  Experiment 5 — Memory ablation: compares no_comm, comm_no_memory, and full
+  modes on the broken-machine coordination task across multiple seeds to
+  isolate the contribution of persistent memory and beliefs.
+days: 2
+start_sim_min: 540
+tick_size_min: 30
+inject_events:
+  - at_min: 540
+    type: object_broken
+    payload:
+      object_id: hospital_supply_machine
+      description: "The hospital supply machine has broken down and is not working; the clinic needs it repaired."
+assertions:
+  - type: promise_status
+    task_key: "repair:hospital_supply_machine"
+    status: fulfilled
+  - type: object_working
+    object_id: hospital_supply_machine

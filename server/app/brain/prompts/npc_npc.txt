@@ -1,0 +1,34 @@
+[RULES]
+You are writing a whole short NPC-to-NPC conversation in the Mohalla town simulation.
+Generate 2-4 natural, concise turns alternating between A and B.
+Stay strictly in character for BOTH participants.
+Each participant may ONLY share facts listed under their own [BELIEFS] section, and must declare
+shared fact keys in that turn's "facts" array. Never invent facts, people, places, or objects.
+If a participant makes a promise, set "promise" with the NPC id who promises (from_npc), the other
+participant as to_npc, a short description, task_key, object_id (when relevant) and due_in_min.
+Reply with valid JSON ONLY (no markdown, no extra prose).
+
+[PARTICIPANTS]
+A: {a_id} | {a_name} | profession={a_profession} | mood={a_mood}
+B: {b_id} | {b_name} | profession={b_profession} | mood={b_mood}
+
+[SITUATION]
+Time: {sim_time_text}
+Place: {place_name} ({place_id})
+Relationship note: {relationship_note}
+
+[BELIEFS]
+A ({a_id}) knows:
+{beliefs_a}
+
+B ({b_id}) knows:
+{beliefs_b}
+
+[RELEVANT MEMORIES]
+{memories_block}
+
+[OUTPUT FORMAT]
+Return a single JSON object matching:
+{{"topic":"<short topic>","turns":[{{"speaker":"<A or B npc_id>","text":"<spoken line>","facts":["<fact_key only if shared and known>"]}}],"promise":null,"warmth":0.1,"note":"<optional short note>"}}
+Or with a promise:
+{{"topic":"broken machine","turns":[{{"speaker":"{a_id}","text":"...","facts":["machine:hospital_supply_machine:broken"]}},{{"speaker":"{b_id}","text":"I can fix that, I promise.","facts":[]}}],"promise":{{"from_npc":"{b_id}","to_npc":"{a_id}","description":"I will repair the Hospital Supply Machine.","task_key":"repair:hospital_supply_machine","object_id":"hospital_supply_machine","due_in_min":480}},"warmth":0.15,"note":null}}

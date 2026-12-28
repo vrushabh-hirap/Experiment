@@ -1,0 +1,28 @@
+name: broken_machine
+description: >
+  The hospital supply machine breaks down at 09:00 on Day 1. With communication
+  and persistent memory the doctor tells Leo (the engineer), who promises to
+  repair it and does so. Without communication/memory the machine stays broken.
+days: 2
+start_sim_min: 540
+tick_size_min: 30
+inject_events:
+  - at_min: 540
+    type: object_broken
+    payload:
+      object_id: hospital_supply_machine
+      description: "The hospital supply machine has broken down and is not working; the clinic needs it repaired."
+assertions:
+  - type: knowledge_hearsay
+    npc_id: leo
+    fact_key: "machine:hospital_supply_machine:broken"
+    min_hops: 1
+    memory_contains: "hospital supply machine"
+  - type: promise_status
+    task_key: "repair:hospital_supply_machine"
+    status: fulfilled
+  - type: knowledge
+    npc_id: leo
+    fact_key: "machine:hospital_supply_machine:repaired"
+  - type: object_working
+    object_id: hospital_supply_machine

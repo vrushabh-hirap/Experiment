@@ -1,0 +1,108 @@
+# Initial canonical beliefs for Phase 4 (knowledge + rumors).
+# Observations are facts learned first-hand; NPCs share only what they know,
+# and hearsay decays confidence by a factor of 0.85 per hop.
+knowledge:
+  - npc_id: doctor_01
+    fact_key: problem:clinic_medicine_low
+    description: The clinic medicine cabinet is low on fever medicine.
+    category: problem
+    confidence: 0.90
+    hops: 0
+    source_type: observation
+    learned_sim_min: 480
+  - npc_id: doctor_01
+    fact_key: npc:leo:engineer
+    description: Leo is Amberbrook's engineer; he repairs workshop machinery and town equipment.
+    category: npc
+    confidence: 0.95
+    hops: 0
+    source_type: observation
+    learned_sim_min: 200
+  - npc_id: doctor_01
+    fact_key: npc:doctor_01:doctor
+    description: Dr. Nora is Amberbrook's town doctor.
+    category: npc
+    confidence: 0.95
+    hops: 0
+    source_type: observation
+    learned_sim_min: 100
+  - npc_id: leo
+    fact_key: npc:leo:engineer
+    description: Leo is Amberbrook's engineer; he repairs workshop machinery and town equipment.
+    category: npc
+    confidence: 0.95
+    hops: 0
+    source_type: observation
+    learned_sim_min: 100
+  - npc_id: leo
+    fact_key: npc:doctor_01:doctor
+    description: Dr. Nora is Amberbrook's town doctor.
+    category: npc
+    confidence: 0.95
+    hops: 0
+    source_type: observation
+    learned_sim_min: 200
+  - npc_id: maya
+    fact_key: npc:doctor_01:doctor
+    description: Dr. Nora is Amberbrook's town doctor.
+    category: npc
+    confidence: 0.95
+    hops: 0
+    source_type: observation
+    learned_sim_min: 150
+  - npc_id: maya
+    fact_key: npc:leo:engineer
+    description: Leo is Amberbrook's engineer; he repairs workshop machinery and town equipment.
+    category: npc
+    confidence: 0.95
+    hops: 0
+    source_type: observation
+    learned_sim_min: 150
+  - npc_id: eli
+    fact_key: npc:doctor_01:doctor
+    description: Dr. Nora is Amberbrook's town doctor.
+    category: npc
+    confidence: 0.95
+    hops: 0
+    source_type: observation
+    learned_sim_min: 150
+  - npc_id: eli
+    fact_key: npc:leo:engineer
+    description: Leo is Amberbrook's engineer; he repairs workshop machinery and town equipment.
+    category: npc
+    confidence: 0.95
+    hops: 0
+    source_type: observation
+    learned_sim_min: 150
+  - npc_id: iris
+    fact_key: npc:doctor_01:doctor
+    description: Dr. Nora is Amberbrook's town doctor.
+    category: npc
+    confidence: 0.95
+    hops: 0
+    source_type: observation
+    learned_sim_min: 150
+  - npc_id: iris
+    fact_key: npc:leo:engineer
+    description: Leo is Amberbrook's engineer; he repairs workshop machinery and town equipment.
+    category: npc
+    confidence: 0.95
+    hops: 0
+    source_type: observation
+    learned_sim_min: 150
+  - npc_id: sam
+    fact_key: npc:doctor_01:doctor
+    description: Dr. Nora is Amberbrook's town doctor.
+    category: npc
+    confidence: 0.95
+    hops: 0
+    source_type: observation
+    learned_sim_min: 150
+  - npc_id: sam
+    fact_key: npc:leo:engineer
+    description: Leo is Amberbrook's engineer; he repairs workshop machinery and town equipment.
+    category: npc
+    confidence: 0.95
+    hops: 0
+    source_type: observation
+    learned_sim_min: 150

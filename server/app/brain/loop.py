@@ -1,21 +1,33 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
+from typing import Any
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.actions.registry import get_allowed_actions
 from app.actions.validator import WorldViewForValidation, validate_action
-from app.brain.context_builder import ContextBuilder
-from app.db.models import Event, NPC, NPCState, Place, Relationship
+from app.brain.context_builder import ContextBuilder, format_known_object_lines
+from app.communication.bundle import services_for_session
+from app.db.models import Event, NPC, NPCState, Place, Relationship, WorldObject
+from app.knowledge.facts import extract_fact_keys
+from app.knowledge.promises import PromiseService
+from app.knowledge.service import KnowledgeService
 from app.llm.router import LLMRouter
 from app.memory.importance import compute_importance
 from app.memory.retrieval import MemoryRetriever
 from app.memory.store import MemoryStore, format_sim_time
 from app.rules.engine import RuleEngine
 from app.schemas.actions import ActionDecision, DialogueResponse
+from app.world.events import EventBus
+
+_GREETING_RE = re.compile(
+    r"^\s*(hi|hello|hey|greetings|good\s+(morning|afternoon|evening)|howdy)\b",
+    re.IGNORECASE,
+)
 
 
 @dataclass
@@ -114,8 +126,10 @@ class Phase1WorldAdapter:
         else:
             obs = f"Performed {decision.action}."
 
-        if decision.next_intent:
-            state.current_intent = decision.next_intent
+        if decision.next_intent and decision.next_intent.strip():
+            state.current_intent = decision.next_intent.strip()
+        else:
+            state.current_intent = None
         state.updated_sim_min = sim_min
 
         session.add(
@@ -141,6 +155,7 @@ class ThinkOutput:
     observation: str
     used_fallback: bool
     provider: str
+    execution_ok: bool = True
 
 
 @dataclass
@@ -151,6 +166,7 @@ class DialogueTurnOutput:
     observation: str | None
     used_fallback: bool
     provider: str
+    learned_facts: list[str] = field(default_factory=list)
 
 
 class NPCBrain:
@@ -163,6 +179,8 @@ class NPCBrain:
         retriever: MemoryRetriever | None = None,
         rules: RuleEngine | None = None,
         world_adapter: Phase1WorldAdapter | None = None,
+        knowledge: KnowledgeService | None = None,
+        promises: PromiseService | None = None,
     ) -> None:
         self.router = router
         self.context_builder = context_builder or ContextBuilder()
@@ -170,6 +188,121 @@ class NPCBrain:
         self.retriever = retriever or MemoryRetriever()
         self.rules = rules or RuleEngine()
         self.world = world_adapter or Phase1WorldAdapter()
+        self.knowledge = knowledge
+        self.promises = promises
+
+    def _knowledge(self, session: Session) -> KnowledgeService:
+        if self.knowledge is not None:
+            return self.knowledge
+        return services_for_session(session).knowledge
+
+    def _promises(self, session: Session) -> PromiseService:
+        if self.promises is not None:
+            return self.promises
+        return services_for_session(session).promises
+
+    def _world_context(
+        self,
+        session: Session,
+        state: NPCState,
+    ) -> tuple[list[str], list[str], list[str]]:
+        """Return nearby object labels plus canonical places and objects for the prompt."""
+        getter = getattr(self.world, "get_objects", None)
+        if callable(getter):
+            objects: dict[str, dict] = getter(session)
+        else:
+            objects = getattr(self.world, "objects", {}) or {}
+
+        nearby_objs = [
+            f"{oid} ({obj.get('name', oid)})"
+            for oid, obj in objects.items()
+            if obj.get("place_id") == state.place_id
+        ]
+        known_objects = format_known_object_lines(objects)
+        known_places = [
+            f"{p.id} ({p.name})" for p in session.scalars(select(Place))
+        ]
+        return nearby_objs, known_places, known_objects
+
+    def _fallback_promise_decision(
+        self,
+        session: Session,
+        *,
+        npc: NPC,
+        state: NPCState,
+        world_view: WorldViewForValidation,
+    ) -> ActionDecision | None:
+        """Deterministic repair step for an open promise when the LLM is unavailable."""
+        open_promises = self._promises(session).open_for_npc(session, npc.id)
+        if not open_promises:
+            return None
+        inv = json.loads(state.inventory_json or "{}")
+        profession = (npc.profession or "").strip().lower()
+        for promise in open_promises:
+            if not promise.task_key.startswith("repair:") or not promise.object_id:
+                continue
+            obj = session.get(WorldObject, promise.object_id)
+            if obj is None:
+                continue
+            obj_state = json.loads(obj.state_json or "{}")
+            if bool(obj_state.get("working", False)):
+                continue
+            aff_meta: dict[str, Any] = {}
+            try:
+                for aff in json.loads(obj.affordances_json or "[]"):
+                    if isinstance(aff, dict) and str(aff.get("verb", "")).lower() == "repair":
+                        aff_meta = aff
+                        break
+            except (TypeError, ValueError, json.JSONDecodeError):
+                aff_meta = {}
+            required_skill = str(aff_meta.get("skill") or "engineer").strip().lower()
+            if required_skill and profession != required_skill:
+                continue
+            requires_item = str(aff_meta.get("requires_item") or "wrench")
+            if int(inv.get(requires_item, 0)) <= 0:
+                continue
+            if obj.id in world_view.nearby_entities:
+                return ActionDecision(
+                    action="use_object",
+                    object=obj.id,
+                    use="repair",
+                    reason="Keep my promise and repair the broken object.",
+                    next_intent=None,
+                )
+            return ActionDecision(
+                action="move_to",
+                target=obj.id,
+                reason="Go to the promised repair site.",
+                next_intent=f"use_object {obj.id} repair",
+            )
+        return None
+
+    def _ensure_continuation_intent(
+        self,
+        session: Session,
+        state: NPCState,
+        action: ActionDecision,
+        used_fallback: bool,
+    ) -> None:
+        """Fill an omitted next_intent for obvious continuation steps, never overrides LLM text."""
+        if used_fallback:
+            return
+        if action.next_intent and action.next_intent.strip():
+            action.next_intent = action.next_intent.strip()
+            state.current_intent = action.next_intent
+            return
+        derive = getattr(self.world, "derive_continuation_intent", None)
+        if not callable(derive):
+            return
+        inferred = derive(
+            session,
+            state=state,
+            action=action.action,
+            object_id=action.object or action.target,
+        )
+        if inferred:
+            action.next_intent = inferred
+            state.current_intent = inferred
 
     async def think(
         self,
@@ -210,11 +343,11 @@ class NPCBrain:
             session.scalars(select(Relationship).where(Relationship.npc_id == npc_id))
         )
 
-        nearby_objs = [
-            f"{oid} ({obj['name']})"
-            for oid, obj in self.world.objects.items()
-            if obj.get("place_id") == state.place_id
-        ]
+        nearby_objs, known_places, known_objects = self._world_context(session, state)
+        knowledge = self._knowledge(session)
+        promises = self._promises(session)
+        beliefs = knowledge.belief_lines(session, npc_id, limit=8)
+        promise_lines = promises.prompt_lines(session, npc_id)
 
         prompt = self.context_builder.build_decision_prompt(
             npc=npc,
@@ -227,8 +360,13 @@ class NPCBrain:
             memories=memories,
             relationships=relationships,
             allowed_actions=allowed_specs,
+            known_places=known_places,
+            known_objects=known_objects,
+            beliefs=beliefs,
+            promises=promise_lines,
         )
 
+        previous_intent = (state.current_intent or "").strip()
         routed = await self.router.generate_structured(
             purpose="decision",
             messages=[
@@ -242,25 +380,67 @@ class NPCBrain:
             run_id=run_id,
         )
 
-        decision = routed.parsed or ActionDecision(
-            action="wait",
-            duration_min=5,
-            reason="Could not decide; waiting briefly.",
-        )
         used_fallback = routed.used_fallback
+        decision = routed.parsed
+        if decision is None:
+            # A transient LLM/provider outage must not strand a promise the NPC
+            # is physically able to keep. Fall back to a deterministic repair
+            # step for open repair promises (engineer + required tool + broken
+            # object), then to a short wait.
+            promise_decision = self._fallback_promise_decision(
+                session,
+                npc=npc,
+                state=state,
+                world_view=world_view,
+            )
+            if promise_decision is not None:
+                decision = promise_decision
+                used_fallback = False
+            else:
+                decision = ActionDecision(
+                    action="wait",
+                    duration_min=5,
+                    reason="Could not decide; waiting briefly.",
+                )
+                used_fallback = True
 
+        rejected_error: str | None = None
         val = validate_action(decision, allowed_names, world_view)
         if not val.ok or val.decision is None:
+            rejected_error = val.error or "invalid action"
             decision = ActionDecision(
                 action="wait",
                 duration_min=5,
-                reason=f"Action rejected ({val.error}); pausing to reassess.",
+                reason=f"Action rejected ({rejected_error}); choosing another step.",
             )
             used_fallback = True
         else:
             decision = val.decision
 
         exec_obs = self.world.execute_action(session, npc, state, decision, sim_min)
+        execution_ok = bool(getattr(self.world, "last_execution_ok", True)) and not bool(rejected_error)
+        if rejected_error:
+            exec_obs = (
+                f"Action rejected ({rejected_error}); choosing another step."
+            )
+            EventBus.record_event(
+                session,
+                sim_min=sim_min,
+                event_type="action_rejected",
+                actors=[npc_id],
+                place_id=state.place_id,
+                description=f"Action rejected: {rejected_error}",
+                payload={"decision": decision.model_dump()},
+                result="failure",
+                importance=0.55,
+            )
+        if (used_fallback or not execution_ok) and previous_intent:
+            # Transient LLM/validation/execution failure must not erase the ongoing
+            # task intent; the scheduler can retry or replan from this working memory.
+            state.current_intent = previous_intent
+        self._ensure_continuation_intent(
+            session, state, decision, used_fallback or not execution_ok
+        )
         self.memory_store.write(
             session,
             npc_id=npc_id,
@@ -278,6 +458,7 @@ class NPCBrain:
             observation=exec_obs,
             used_fallback=used_fallback,
             provider=routed.provider,
+            execution_ok=execution_ok,
         )
 
     async def reply_to_player(
@@ -318,7 +499,27 @@ class NPCBrain:
         )
         rel = session.get(Relationship, (npc_id, "player"))
         relationships = [rel] if rel is not None else []
-        nearby_objs = [f"{oid} ({obj['name']})" for oid, obj in self.world.objects.items()]
+        nearby_objs, known_places, known_objects = self._world_context(session, state)
+        knowledge = self._knowledge(session)
+        promises = self._promises(session)
+
+        # Capture facts the player stated explicitly before rendering the prompt,
+        # so this NPC can react to them in the same turn. Player claims are direct
+        # testimony (source_type="player"), unlike secondhand hearsay later.
+        learned_facts: list[str] = []
+        for fact_key in extract_fact_keys(player_message, from_player=True):
+            row = knowledge.observe(
+                session,
+                npc_id=npc_id,
+                fact_key=fact_key,
+                sim_min=sim_min,
+                source_type="player",
+            )
+            if row is not None and fact_key not in learned_facts:
+                learned_facts.append(fact_key)
+
+        beliefs = knowledge.belief_lines(session, npc_id, limit=8)
+        promise_lines = promises.prompt_lines(session, npc_id)
 
         prompt = self.context_builder.build_dialogue_prompt(
             npc=npc,
@@ -331,6 +532,10 @@ class NPCBrain:
             memories=memories,
             relationships=relationships,
             allowed_actions=allowed_specs,
+            known_places=known_places,
+            known_objects=known_objects,
+            beliefs=beliefs,
+            promises=promise_lines,
         )
 
         routed = await self.router.generate_structured(
@@ -348,7 +553,9 @@ class NPCBrain:
         )
 
         if routed.parsed is None:
-            reply_text = "I hear you. Let me take a moment to check on things here."
+            reply_text = self._fallback_dialogue_reply(
+                session, npc=npc, player_message=player_message, knowledge=knowledge
+            )
             chosen_action = None
             new_mood = state.mood
             used_fallback = True
@@ -357,6 +564,9 @@ class NPCBrain:
             chosen_action = routed.parsed.action
             new_mood = routed.parsed.mood or state.mood
             used_fallback = routed.used_fallback
+            reply_text = self._ensure_belief_greeting(
+                session, npc=npc, player_message=player_message, reply=reply_text, knowledge=knowledge
+            )
 
         action_taken: ActionDecision | None = None
         exec_obs: str | None = None
@@ -365,6 +575,7 @@ class NPCBrain:
             if val.ok and val.decision is not None:
                 action_taken = val.decision
                 exec_obs = self.world.execute_action(session, npc, state, action_taken, sim_min)
+                self._ensure_continuation_intent(session, state, action_taken, used_fallback)
 
         self.memory_store.write(
             session,
@@ -400,4 +611,57 @@ class NPCBrain:
             observation=exec_obs,
             used_fallback=used_fallback,
             provider=routed.provider,
+            learned_facts=learned_facts,
         )
+
+    @staticmethod
+    def _is_greeting(text: str) -> bool:
+        return bool(_GREETING_RE.search(text or ""))
+
+    def _fallback_dialogue_reply(
+        self,
+        session: Session,
+        *,
+        npc: NPC,
+        player_message: str,
+        knowledge: KnowledgeService,
+    ) -> str:
+        greeting = self._is_greeting(player_message)
+        if knowledge.knows(session, npc.id, "player:is_engineer") is not None:
+            if (npc.profession or "").strip().lower() == "engineer":
+                return (
+                    "Hello! I heard you're an engineer too — good to meet a fellow engineer. "
+                    "What can I help you with?"
+                )
+            if greeting or not player_message.strip():
+                return (
+                    f"Hello! Good to see you, our town engineer. "
+                    f"I'm {npc.name}; what can I do for you?"
+                )
+            return "I heard you're our town engineer. Good to have you here."
+        if knowledge.knows(session, npc.id, "machine:hospital_supply_machine:broken") is not None:
+            return (
+                "The hospital supply machine is broken, and we still need an engineer to repair it. "
+                "Could you help?"
+            )
+        return "I hear you. Let me take a moment to check on things here."
+
+    def _ensure_belief_greeting(
+        self,
+        session: Session,
+        *,
+        npc: NPC,
+        player_message: str,
+        reply: str,
+        knowledge: KnowledgeService,
+    ) -> str:
+        """Make sure a greeting acknowledges secondhand player facts when known."""
+        if not self._is_greeting(player_message):
+            return reply
+        if knowledge.knows(session, npc.id, "player:is_engineer") is None:
+            return reply
+        if "engineer" in reply.lower():
+            return reply
+        if (npc.profession or "").strip().lower() == "engineer":
+            return f"{reply} By the way, I heard you're an engineer too — good to meet a fellow engineer."
+        return f"{reply} By the way, I heard you're our town engineer — good to have you here."

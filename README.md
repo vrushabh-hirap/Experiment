@@ -10,14 +10,19 @@ FastAPI + SQLite backend for **MINIVERSE / SmartNPC** player↔NPC dialogue. It 
 
 ---
 
-## Current Status (Phase 1)
+## Current Status (Phase 4)
 
-- All six Amberbrook residents resolve to seeded Mohalla profiles, so every Godot NPC can start, hold, and end a dialogue session.
-- The dialogue endpoint returns `reply`, `action_taken`, `speech`, `provider`, and `used_fallback`; the Godot client displays `action_taken` as a dialogue note.
-- A single process-wide `LLMRouter` enforces provider ordering, rate limits (RPM/RPD/TPM/TPD), concurrency, cooldowns, cloud budgets, and request deadlines.
-- `/api/health` verifies required database tables, schema readiness, seed presence, and seed completeness. A fresh/empty database returns a clear `503` from dialogue endpoints instead of a `500`.
-- Memory recall, relationship updates, action validation, and LLM call logging are implemented and covered by tests.
-- **Not yet implemented (Phase 2):** applying `action_taken` to physical NPC movement/world state in Godot and persistent object stock/inventory simulation.
+- **Phase 1 — dialogue & memory:** all six Amberbrook residents resolve to seeded profiles; dialogue replies include `action_taken`, `speech`, `provider`, `used_fallback`, and `learned_facts`; the shared `LLMRouter` enforces routing, limits, budgets, and deadlines; `/api/health` checks tables, schema, and seeds.
+- **Phase 2 — server-authoritative world:** SQLite world state, places, world objects (stock/affordances), inventory, action validation/execution, movement, `say`, repair/restock, WebSocket broadcasts (`snapshot`, `npc_action`, `npc_said`, `object_state`), and the Godot client sync all six residents from the server.
+- **Phase 3 — schedules & autonomy:** per-NPC daily schedules, needs, daily planning, background think chain, offline catch-up, and a retired schedule/needs engineer (`leo`) with a workshop bench.
+- **Phase 4 — two NPCs, communication, knowledge & rumors:**
+  - **KnowledgeService** (`knowledge` table + facts registry): observation writes, hearsay transfers with confidence decay (`0.85`/hop), hop limits, minimum confidence, source provenance, and prompt injection of active beliefs.
+  - **NPC↔NPC conversations:** proximity/social/cooldown meeting trigger, deterministic Tier 0 exchanges plus whole-exchange LLM prompt (`npc_npc` route), transcript validation that rejects invented or unverified facts, relationship deltas, social-need relief, and `npc_conversation` WS broadcasts.
+  - **Perception:** `say` events write hearsay memories/knowledge for nearby listeners (only facts the speaker actually knows) and queue listener thinks.
+  - **Promises:** creation during conversations, due times, fulfillment checks against world events/state, and broken-promise trust/respect penalties, mood changes, and memories.
+  - **Shared problem scenario:** `hospital_supply_machine` can break (`object_broken`) and be repaired by Leo with a wrench and engineer skill, holding a 30 sim-minute reservation. The doctor discovers/tells Leo, Leo promises, repairs, and knowledge updates.
+  - **Ablations & harness:** `scenarios/*.yaml` + `scripts/simulate.py` run deterministic 2-day scenarios (`full`, `no_comm`, `comm_no_memory`) and emit JSON metrics/assertions.
+  - **Godot integration:** `mohalla_client.gd` handles `npc_conversation` transcripts as speech bubbles and HUD notifications; `dialogue_manager.gd` surfaces `learned_facts` as memory notes.
 
 ---
 
@@ -86,18 +91,24 @@ Seed data lives in `server/seeds/cast.json` (resident profiles and memories) and
 ## API
 
 - `POST /api/dialogue/start` — `{ "npc_id": "nora" }` → `{ session_id, npc_id, npc_name }`
-- `POST /api/dialogue/message` — `{ "session_id": 1, "text": "Hello" }` → `{ reply, action_taken, speech, provider, used_fallback }`
+- `POST /api/dialogue/message` — `{ "session_id": 1, "text": "Hello" }` → `{ reply, action_taken, speech, provider, used_fallback, learned_facts }`
 - `POST /api/dialogue/end` — `{ "session_id": 1 }` → `{ ok: true }`
 - `GET /api/health` — database/schema/seed readiness, simulation minute, websocket/queue status
+- `GET /api/world/snapshot` — clock, places, objects, NPC states
+- `GET /api/npcs/{npc_id}` — profile, state, relationships, recent memories, `knowledge`, and `promises`
+- `GET /api/npcs/{npc_id}/memories?q=...` — memory search
+- `GET /api/npcs/{npc_id}/prompt-preview` — rendered decision prompt with beliefs and promises
+- `POST /api/events/inject` — inject world events (for example `object_broken` on `hospital_supply_machine`)
+- `WS /ws/world` — `snapshot`, `clock`, `npc_action`, `npc_said`, `npc_conversation`, `object_state`, `event`
 
-The process-wide `LLMRouter` is shared across requests, so provider cooldowns, rate limits, and per-sim-day cloud budgets are not reset on every message. Provider failures fall back through the configured routing order and ultimately to a safe local fallback reply (still using a stable JSON response shape).
+The process-wide `LLMRouter` is shared across requests, so provider cooldowns, rate limits, and per-sim-day cloud budgets are not reset on every message. Provider failures fall back through the configured routing order and ultimately to a safe local fallback reply (still using a stable JSON response shape). Player messages that state canonical facts (such as “I am an engineer”) are recorded as `source_type="player"` beliefs and can spread secondhand through rumors; if an NPC greets the player while knowing one, the reply acknowledges it.
 
 ---
 
 ## Configuration
 
 - `config/llm.yaml` — provider models, routing order, per-provider limits, and cloud budget.
-- `config/simulation.yaml` — simulation and memory settings.
+- `config/simulation.yaml` — simulation, memory, and Phase 4 `communication` settings (`enabled`, `persistent_memory`, `use_llm`, `llm_for_small_talk`, cooldowns, decay, hop limits).
 - `../.env` — API keys and optional overrides. Copy from `.env.example`:
   - `GROQ_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`
   - optional `OPENROUTER_FREE_MODEL`
@@ -121,22 +132,47 @@ Experiment/
     ├── pyproject.toml         # Dependencies + pytest config
     ├── app/
     │   ├── main.py            # FastAPI app and route wiring
-    │   ├── api/dialogue.py    # Dialogue endpoints
-    │   ├── brain/             # Context building, prompt loop, parsing
+    │   ├── api/               # Dialogue, world, admin, WS endpoints
+    │   ├── brain/             # Context building, prompt loop, triggers, scheduler
+    │   ├── communication/     # CommConfig, meeting/conversation engine, say perception
+    │   ├── knowledge/         # Facts registry, KnowledgeService, PromiseService
+    │   ├── experiment/        # Headless scenario harness + deterministic provider
+    │   ├── sim/               # SimEngine, clock, runtime loop, needs
+    │   ├── actions/           # Action registry, validator, executor
     │   ├── llm/               # Shared router and provider adapters
     │   ├── memory/            # Memory storage, retrieval, importance
-    │   ├── rules/             # Rules engine
-    │   ├── actions/           # Action registry + validator
-    │   ├── schemas/           # API/action schemas
-    │   └── db/                # SQLite session, models, FTS, schema checks
-    ├── seeds/                 # cast.json and places.yaml
+    │   ├── rules/             # Rules engine (needs, mood, relationships)
+    │   ├── schemas/           # API/action/conversation schemas
+    │   └── db/                # SQLite session, models, FTS, migrations, schema checks
+    ├── scenarios/             # Phase 4 YAML scenarios + assertions
+    ├── seeds/                 # cast.json, places.yaml, schedules.yaml, knowledge.yaml
     ├── scripts/
     │   ├── seed_db.py         # Idempotent schema + seed setup
+    │   ├── simulate.py        # Headless Phase 4 experiment runner
     │   ├── chat_doctor.py     # CLI smoke chat helper
     │   └── smoke_providers.py # Provider connectivity smoke helper
-    ├── tests/                 # Health, router, memory, validator, Phase 1 API tests
+    ├── tests/                 # Phase 1-4 deterministic tests
     └── data/                  # Generated SQLite DB (gitignored)
 ```
+
+---
+
+## Phase 4 Experiment Harness
+
+Run headless deterministic scenarios from `Experiment/server`:
+
+```bash
+# Single seeded broken-machine run (2 sim days)
+.venv/bin/python scripts/simulate.py --scenario broken_machine --days 2 --seed 42
+
+# Compare no communication / communication without persistent memory / full
+.venv/bin/python scripts/simulate.py --scenario broken_machine --days 2 --seed 42 --mode all --runs 10
+
+# Player tells Maya "I am an engineer"; by Day 2 Leo knows it secondhand and greets accordingly
+.venv/bin/python scripts/simulate.py --scenario player_engineer_rumor --days 2 --seed 42
+```
+
+The harness runs a deterministic prompt-inspecting fake provider so outcomes come from the normal brain/action/communication flow rather than hard-coded workflow code. Each run returns JSON metrics (conversations, promises, knowledge transfers, machine state, assertion results). The exit tests verify 10 seeded runs with information transfer in knowledge + memories and a measurably higher broken-machine resolution rate with communication + persistent memory than with either ablation.
 
 ---
 
@@ -148,7 +184,7 @@ Run from `Experiment/server`:
 .venv/bin/pytest -q
 ```
 
-The suite uses deterministic `FakeLLMProvider` instances and temporary SQLite databases; it does not consume live API quota or touch the real database.
+The suite uses deterministic `FakeLLMProvider` instances and temporary SQLite databases; it does not consume live API quota or touch the real database. Phase 4 coverage includes `tests/test_phase4_knowledge.py` (beliefs, hearsay decay/hops, transcript validation, meeting/cooldowns, `say` perception, repair rules, promise lifecycle, player-fact rumors) and `tests/test_phase4_exit.py` (10 seeded broken-machine runs + ablations, player-engineer rumor reaches Leo secondhand and changes his greeting).
 
 ---
 

@@ -1,0 +1,92 @@
+schedules:
+  doctor_01:
+    - {start_min: 0,    end_min: 420,  activity: sleep,     place_id: birch_cottage, priority: 8}
+    - {start_min: 420,  end_min: 480,  activity: eat,       place_id: birch_cottage, priority: 6}
+    - {start_min: 480,  end_min: 750,  activity: work,      place_id: clinic_lobby,  priority: 7}
+    - {start_min: 750,  end_min: 810,  activity: eat,       place_id: cafe,          priority: 6}
+    - {start_min: 810,  end_min: 1140, activity: work,      place_id: clinic_lobby,  priority: 7}
+    - {start_min: 1140, end_min: 1260, activity: socialise, place_id: town_square,   priority: 4}
+    - {start_min: 1260, end_min: 1380, activity: free,      place_id: birch_cottage, priority: 3}
+    - {start_min: 1380, end_min: 1440, activity: sleep,     place_id: birch_cottage, priority: 8}
+  maya:
+    - {start_min: 0,    end_min: 390,  activity: sleep,     place_id: maple_cottage, priority: 8}
+    - {start_min: 390,  end_min: 450,  activity: eat,       place_id: maple_cottage, priority: 6}
+    - {start_min: 450,  end_min: 750,  activity: work,      place_id: cafe,          priority: 7}
+    - {start_min: 750,  end_min: 810,  activity: eat,       place_id: cafe,          priority: 6}
+    - {start_min: 810,  end_min: 1140, activity: work,      place_id: cafe,          priority: 7}
+    - {start_min: 1140, end_min: 1260, activity: socialise, place_id: town_square,   priority: 4}
+    - {start_min: 1260, end_min: 1380, activity: free,      place_id: maple_cottage, priority: 3}
+    - {start_min: 1380, end_min: 1440, activity: sleep,     place_id: maple_cottage, priority: 8}
+  leo:
+    - {start_min: 0,    end_min: 420,  activity: sleep,     place_id: clover_house,  priority: 8}
+    - {start_min: 420,  end_min: 480,  activity: eat,       place_id: clover_house,  priority: 6}
+    - {start_min: 480,  end_min: 750,  activity: work,      place_id: workshop,      priority: 7}
+    - {start_min: 750,  end_min: 810,  activity: eat,       place_id: cafe,          priority: 6}
+    - {start_min: 810,  end_min: 1110, activity: work,      place_id: workshop,      priority: 7}
+    - {start_min: 1110, end_min: 1260, activity: socialise, place_id: town_square,   priority: 4}
+    - {start_min: 1260, end_min: 1380, activity: free,      place_id: clover_house,  priority: 3}
+    - {start_min: 1380, end_min: 1440, activity: sleep,     place_id: clover_house,  priority: 8}
+  eli:
+    - {start_min: 0,    end_min: 390,  activity: sleep,     place_id: maple_cottage, priority: 8}
+    - {start_min: 390,  end_min: 450,  activity: eat,       place_id: maple_cottage, priority: 6}
+    - {start_min: 450,  end_min: 750,  activity: work,      place_id: market,        priority: 7}
+    - {start_min: 750,  end_min: 810,  activity: eat,       place_id: cafe,          priority: 6}
+    - {start_min: 810,  end_min: 1140, activity: work,      place_id: market,        priority: 7}
+    - {start_min: 1140, end_min: 1260, activity: socialise, place_id: town_square,   priority: 4}
+    - {start_min: 1260, end_min: 1380, activity: free,      place_id: maple_cottage, priority: 3}
+    - {start_min: 1380, end_min: 1440, activity: sleep,     place_id: maple_cottage, priority: 8}
+  iris:
+    - {start_min: 0,    end_min: 390,  activity: sleep,     place_id: birch_cottage, priority: 8}
+    - {start_min: 390,  end_min: 450,  activity: eat,       place_id: birch_cottage, priority: 6}
+    - {start_min: 450,  end_min: 750,  activity: work,      place_id: park,          priority: 7}
+    - {start_min: 750,  end_min: 810,  activity: eat,       place_id: cafe,          priority: 6}
+    - {start_min: 810,  end_min: 1110, activity: work,      place_id: park,          priority: 7}
+    - {start_min: 1110, end_min: 1260, activity: socialise, place_id: town_square,   priority: 4}
+    - {start_min: 1260, end_min: 1380, activity: free,      place_id: birch_cottage, priority: 3}
+    - {start_min: 1380, end_min: 1440, activity: sleep,     place_id: birch_cottage, priority: 8}
+  sam:
+    - {start_min: 0,    end_min: 420,  activity: sleep,     place_id: clover_house,  priority: 8}
+    - {start_min: 420,  end_min: 480,  activity: eat,       place_id: clover_house,  priority: 6}
+    - {start_min: 480,  end_min: 750,  activity: work,      place_id: town_square,   priority: 7}
+    - {start_min: 750,  end_min: 810,  activity: eat,       place_id: cafe,          priority: 6}
+    - {start_min: 810,  end_min: 1110, activity: work,      place_id: town_square,   priority: 7}
+    - {start_min: 1110, end_min: 1260, activity: socialise, place_id: town_square,   priority: 4}
+    - {start_min: 1260, end_min: 1380, activity: free,      place_id: clover_house,  priority: 3}
+    - {start_min: 1380, end_min: 1440, activity: sleep,     place_id: clover_house,  priority: 8}
+  mechanic_01:
+    - {start_min: 0,    end_min: 420,  activity: sleep,     place_id: clover_house,  priority: 8}
+    - {start_min: 420,  end_min: 480,  activity: eat,       place_id: clover_house,  priority: 6}
+    - {start_min: 480,  end_min: 750,  activity: work,      place_id: workshop,      priority: 7}
+    - {start_min: 750,  end_min: 810,  activity: eat,       place_id: cafe,          priority: 6}
+    - {start_min: 810,  end_min: 1110, activity: work,      place_id: workshop,      priority: 7}
+    - {start_min: 1110, end_min: 1260, activity: socialise, place_id: town_square,   priority: 4}
+    - {start_min: 1260, end_min: 1380, activity: free,      place_id: clover_house,  priority: 3}
+    - {start_min: 1380, end_min: 1440, activity: sleep,     place_id: clover_house,  priority: 8}
+  police_01:
+    - {start_min: 0,    end_min: 420,  activity: sleep,     place_id: birch_cottage, priority: 8}
+    - {start_min: 420,  end_min: 480,  activity: eat,       place_id: birch_cottage, priority: 6}
+    - {start_min: 480,  end_min: 720,  activity: patrol,    place_id: town_square,   priority: 7}
+    - {start_min: 720,  end_min: 780,  activity: eat,       place_id: cafe,          priority: 6}
+    - {start_min: 780,  end_min: 1140, activity: patrol,    place_id: market,        priority: 7}
+    - {start_min: 1140, end_min: 1260, activity: socialise, place_id: town_square,   priority: 4}
+    - {start_min: 1260, end_min: 1380, activity: free,      place_id: birch_cottage, priority: 3}
+    - {start_min: 1380, end_min: 1440, activity: sleep,     place_id: birch_cottage, priority: 8}
+  teacher_01:
+    - {start_min: 0,    end_min: 420,  activity: sleep,     place_id: maple_cottage, priority: 8}
+    - {start_min: 420,  end_min: 480,  activity: eat,       place_id: maple_cottage, priority: 6}
+    - {start_min: 480,  end_min: 720,  activity: work,      place_id: park,          priority: 7}
+    - {start_min: 720,  end_min: 780,  activity: eat,       place_id: cafe,          priority: 6}
+    - {start_min: 780,  end_min: 1080, activity: work,      place_id: town_square,   priority: 7}
+    - {start_min: 1080, end_min: 1260, activity: socialise, place_id: town_square,   priority: 4}
+    - {start_min: 1260, end_min: 1380, activity: free,      place_id: maple_cottage, priority: 3}
+    - {start_min: 1380, end_min: 1440, activity: sleep,     place_id: maple_cottage, priority: 8}
+  journalist_01:
+    - {start_min: 0,    end_min: 420,  activity: sleep,     place_id: clover_house,  priority: 8}
+    - {start_min: 420,  end_min: 480,  activity: eat,       place_id: clover_house,  priority: 6}
+    - {start_min: 480,  end_min: 660,  activity: work,      place_id: town_square,   priority: 7}
+    - {start_min: 660,  end_min: 750,  activity: work,      place_id: market,        priority: 7}
+    - {start_min: 750,  end_min: 810,  activity: eat,       place_id: cafe,          priority: 6}
+    - {start_min: 810,  end_min: 1020, activity: work,      place_id: clinic_lobby,  priority: 7}
+    - {start_min: 1020, end_min: 1260, activity: socialise, place_id: town_square,   priority: 4}
+    - {start_min: 1260, end_min: 1380, activity: free,      place_id: clover_house,  priority: 3}
+    - {start_min: 1380, end_min: 1440, activity: sleep,     place_id: clover_house,  priority: 8}

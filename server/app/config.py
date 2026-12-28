@@ -53,12 +53,14 @@ class Settings(BaseSettings):
     mohalla_env: str = "development"
     mohalla_db_path: str = "data/mohalla.db"
     mohalla_log_level: str = "INFO"
+    mohalla_sim_loop: bool = True
     admin_token: str = ""
 
     groq_api_key: str = ""
     openrouter_api_key: str = ""
     openrouter_free_model: str = "meta-llama/llama-3.1-8b-instruct:free"
     gemini_api_key: str = ""
+    voice_backend_url: str = "http://127.0.0.1:8000"
 
     @property
     def db_file(self) -> Path:

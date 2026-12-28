@@ -1,0 +1,29 @@
+name: behavioural_evolution
+description: >
+  Experiment 3 — Behavioural evolution: run the 10-NPC society for 4 simulated
+  days with a Day 1 breakdown and a Day 2 player introduction. Measures how
+  beliefs, hearsay hops, conversations, and promises evolve over time.
+days: 4
+start_sim_min: 540
+tick_size_min: 60
+inject_events:
+  - at_min: 540
+    type: object_broken
+    payload:
+      object_id: hospital_supply_machine
+      description: "The hospital supply machine has broken down and needs repair."
+player_dialogues:
+  - at_min: 1980
+    npc_id: maya
+    message: "Hi Maya! I am an engineer."
+  - at_min: 3420
+    npc_id: leo
+    message: "Hello Leo!"
+assertions:
+  - type: object_working
+    object_id: hospital_supply_machine
+  - type: knowledge_hearsay
+    npc_id: leo
+    fact_key: "player:is_engineer"
+    min_hops: 1
+    memory_contains: "engineer"

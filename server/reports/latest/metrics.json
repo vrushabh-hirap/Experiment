@@ -1,0 +1,3765 @@
+{
+  "metadata": {
+    "prompt_version": "v1.0",
+    "config_hash": "d0dcada4e2c4",
+    "config": {
+      "prompt_version": "v1.0",
+      "scenarios": [
+        "behavioural_evolution",
+        "broken_machine",
+        "independent_intelligence",
+        "memory_ablation",
+        "player_engineer_rumor"
+      ],
+      "modes": [
+        "no_comm",
+        "comm_no_memory",
+        "full"
+      ],
+      "seeds": [
+        42,
+        43
+      ]
+    },
+    "total_runs": 30
+  },
+  "summary": {
+    "behavioural_evolution:comm_no_memory": {
+      "scenario": "behavioural_evolution",
+      "mode": "comm_no_memory",
+      "runs": 2,
+      "seeds": [
+        42,
+        43
+      ],
+      "pass_rate": 0.0,
+      "task_completion_rate": 0.0,
+      "info_transfer_rate": 0.0,
+      "cooperation_rate": 0.0,
+      "mean_conversations": 60,
+      "mean_hearsay_memories": 0,
+      "mean_knowledge_rows": 13,
+      "mean_events": 409,
+      "mean_hops": 0.0,
+      "max_hops": 0,
+      "mean_confidence": 0.0,
+      "mean_promises_created": 0.0,
+      "mean_promises_fulfilled": 0.0,
+      "mean_promises_broken": 0
+    },
+    "behavioural_evolution:full": {
+      "scenario": "behavioural_evolution",
+      "mode": "full",
+      "runs": 2,
+      "seeds": [
+        42,
+        43
+      ],
+      "pass_rate": 1.0,
+      "task_completion_rate": 1.0,
+      "info_transfer_rate": 1.0,
+      "cooperation_rate": 1.0,
+      "mean_conversations": 117,
+      "mean_hearsay_memories": 34,
+      "mean_knowledge_rows": 50,
+      "mean_events": 473,
+      "mean_hops": 2.17,
+      "max_hops": 5,
+      "mean_confidence": 0.6701,
+      "mean_promises_created": 1.0,
+      "mean_promises_fulfilled": 1.0,
+      "mean_promises_broken": 0
+    },
+    "behavioural_evolution:no_comm": {
+      "scenario": "behavioural_evolution",
+      "mode": "no_comm",
+      "runs": 2,
+      "seeds": [
+        42,
+        43
+      ],
+      "pass_rate": 0.0,
+      "task_completion_rate": 0.0,
+      "info_transfer_rate": 0.0,
+      "cooperation_rate": 0.0,
+      "mean_conversations": 0,
+      "mean_hearsay_memories": 0,
+      "mean_knowledge_rows": 13,
+      "mean_events": 353,
+      "mean_hops": 0.0,
+      "max_hops": 0,
+      "mean_confidence": 0.0,
+      "mean_promises_created": 0.0,
+      "mean_promises_fulfilled": 0.0,
+      "mean_promises_broken": 0
+    },
+    "broken_machine:comm_no_memory": {
+      "scenario": "broken_machine",
+      "mode": "comm_no_memory",
+      "runs": 2,
+      "seeds": [
+        42,
+        43
+      ],
+      "pass_rate": 0.0,
+      "task_completion_rate": 0.0,
+      "info_transfer_rate": 0.0,
+      "cooperation_rate": 0.0,
+      "mean_conversations": 40,
+      "mean_hearsay_memories": 0,
+      "mean_knowledge_rows": 13,
+      "mean_events": 217,
+      "mean_hops": 0.0,
+      "max_hops": 0,
+      "mean_confidence": 0.0,
+      "mean_promises_created": 0.0,
+      "mean_promises_fulfilled": 0.0,
+      "mean_promises_broken": 0
+    },
+    "broken_machine:full": {
+      "scenario": "broken_machine",
+      "mode": "full",
+      "runs": 2,
+      "seeds": [
+        42,
+        43
+      ],
+      "pass_rate": 1.0,
+      "task_completion_rate": 1.0,
+      "info_transfer_rate": 1.0,
+      "cooperation_rate": 1.0,
+      "mean_conversations": 92,
+      "mean_hearsay_memories": 22,
+      "mean_knowledge_rows": 37,
+      "mean_events": 278,
+      "mean_hops": 1.45,
+      "max_hops": 3,
+      "mean_confidence": 0.7368,
+      "mean_promises_created": 1.0,
+      "mean_promises_fulfilled": 1.0,
+      "mean_promises_broken": 0
+    },
+    "broken_machine:no_comm": {
+      "scenario": "broken_machine",
+      "mode": "no_comm",
+      "runs": 2,
+      "seeds": [
+        42,
+        43
+      ],
+      "pass_rate": 0.0,
+      "task_completion_rate": 0.0,
+      "info_transfer_rate": 0.0,
+      "cooperation_rate": 0.0,
+      "mean_conversations": 0,
+      "mean_hearsay_memories": 0,
+      "mean_knowledge_rows": 13,
+      "mean_events": 182,
+      "mean_hops": 0.0,
+      "max_hops": 0,
+      "mean_confidence": 0.0,
+      "mean_promises_created": 0.0,
+      "mean_promises_fulfilled": 0.0,
+      "mean_promises_broken": 0
+    },
+    "independent_intelligence:comm_no_memory": {
+      "scenario": "independent_intelligence",
+      "mode": "comm_no_memory",
+      "runs": 2,
+      "seeds": [
+        42,
+        43
+      ],
+      "pass_rate": 1.0,
+      "task_completion_rate": 1.0,
+      "info_transfer_rate": 0.0,
+      "cooperation_rate": 0.0,
+      "mean_conversations": 32,
+      "mean_hearsay_memories": 0,
+      "mean_knowledge_rows": 13,
+      "mean_events": 205,
+      "mean_hops": 0.0,
+      "max_hops": 0,
+      "mean_confidence": 0.0,
+      "mean_promises_created": 0.0,
+      "mean_promises_fulfilled": 0.0,
+      "mean_promises_broken": 0
+    },
+    "independent_intelligence:full": {
+      "scenario": "independent_intelligence",
+      "mode": "full",
+      "runs": 2,
+      "seeds": [
+        42,
+        43
+      ],
+      "pass_rate": 1.0,
+      "task_completion_rate": 1.0,
+      "info_transfer_rate": 1.0,
+      "cooperation_rate": 0.0,
+      "mean_conversations": 59,
+      "mean_hearsay_memories": 9,
+      "mean_knowledge_rows": 22,
+      "mean_events": 232,
+      "mean_hops": 1.56,
+      "max_hops": 2,
+      "mean_confidence": 0.7012,
+      "mean_promises_created": 0.0,
+      "mean_promises_fulfilled": 0.0,
+      "mean_promises_broken": 0
+    },
+    "independent_intelligence:no_comm": {
+      "scenario": "independent_intelligence",
+      "mode": "no_comm",
+      "runs": 2,
+      "seeds": [
+        42,
+        43
+      ],
+      "pass_rate": 1.0,
+      "task_completion_rate": 1.0,
+      "info_transfer_rate": 0.0,
+      "cooperation_rate": 0.0,
+      "mean_conversations": 0,
+      "mean_hearsay_memories": 0,
+      "mean_knowledge_rows": 13,
+      "mean_events": 177,
+      "mean_hops": 0.0,
+      "max_hops": 0,
+      "mean_confidence": 0.0,
+      "mean_promises_created": 0.0,
+      "mean_promises_fulfilled": 0.0,
+      "mean_promises_broken": 0
+    },
+    "memory_ablation:comm_no_memory": {
+      "scenario": "memory_ablation",
+      "mode": "comm_no_memory",
+      "runs": 2,
+      "seeds": [
+        42,
+        43
+      ],
+      "pass_rate": 0.0,
+      "task_completion_rate": 0.0,
+      "info_transfer_rate": 0.0,
+      "cooperation_rate": 0.0,
+      "mean_conversations": 40,
+      "mean_hearsay_memories": 0,
+      "mean_knowledge_rows": 13,
+      "mean_events": 217,
+      "mean_hops": 0.0,
+      "max_hops": 0,
+      "mean_confidence": 0.0,
+      "mean_promises_created": 0.0,
+      "mean_promises_fulfilled": 0.0,
+      "mean_promises_broken": 0
+    },
+    "memory_ablation:full": {
+      "scenario": "memory_ablation",
+      "mode": "full",
+      "runs": 2,
+      "seeds": [
+        42,
+        43
+      ],
+      "pass_rate": 1.0,
+      "task_completion_rate": 1.0,
+      "info_transfer_rate": 1.0,
+      "cooperation_rate": 1.0,
+      "mean_conversations": 92,
+      "mean_hearsay_memories": 22,
+      "mean_knowledge_rows": 37,
+      "mean_events": 278,
+      "mean_hops": 1.45,
+      "max_hops": 3,
+      "mean_confidence": 0.7368,
+      "mean_promises_created": 1.0,
+      "mean_promises_fulfilled": 1.0,
+      "mean_promises_broken": 0
+    },
+    "memory_ablation:no_comm": {
+      "scenario": "memory_ablation",
+      "mode": "no_comm",
+      "runs": 2,
+      "seeds": [
+        42,
+        43
+      ],
+      "pass_rate": 0.0,
+      "task_completion_rate": 0.0,
+      "info_transfer_rate": 0.0,
+      "cooperation_rate": 0.0,
+      "mean_conversations": 0,
+      "mean_hearsay_memories": 0,
+      "mean_knowledge_rows": 13,
+      "mean_events": 182,
+      "mean_hops": 0.0,
+      "max_hops": 0,
+      "mean_confidence": 0.0,
+      "mean_promises_created": 0.0,
+      "mean_promises_fulfilled": 0.0,
+      "mean_promises_broken": 0
+    },
+    "player_engineer_rumor:comm_no_memory": {
+      "scenario": "player_engineer_rumor",
+      "mode": "comm_no_memory",
+      "runs": 2,
+      "seeds": [
+        42,
+        43
+      ],
+      "pass_rate": 0.0,
+      "task_completion_rate": 1.0,
+      "info_transfer_rate": 0.0,
+      "cooperation_rate": 0.0,
+      "mean_conversations": 40,
+      "mean_hearsay_memories": 0,
+      "mean_knowledge_rows": 13,
+      "mean_events": 213,
+      "mean_hops": 0.0,
+      "max_hops": 0,
+      "mean_confidence": 0.0,
+      "mean_promises_created": 0.0,
+      "mean_promises_fulfilled": 0.0,
+      "mean_promises_broken": 0
+    },
+    "player_engineer_rumor:full": {
+      "scenario": "player_engineer_rumor",
+      "mode": "full",
+      "runs": 2,
+      "seeds": [
+        42,
+        43
+      ],
+      "pass_rate": 1.0,
+      "task_completion_rate": 1.0,
+      "info_transfer_rate": 1.0,
+      "cooperation_rate": 0.0,
+      "mean_conversations": 94,
+      "mean_hearsay_memories": 18,
+      "mean_knowledge_rows": 32,
+      "mean_events": 267,
+      "mean_hops": 1.79,
+      "max_hops": 3,
+      "mean_confidence": 0.6984,
+      "mean_promises_created": 0.0,
+      "mean_promises_fulfilled": 0.0,
+      "mean_promises_broken": 0
+    },
+    "player_engineer_rumor:no_comm": {
+      "scenario": "player_engineer_rumor",
+      "mode": "no_comm",
+      "runs": 2,
+      "seeds": [
+        42,
+        43
+      ],
+      "pass_rate": 0.0,
+      "task_completion_rate": 1.0,
+      "info_transfer_rate": 0.0,
+      "cooperation_rate": 0.0,
+      "mean_conversations": 0,
+      "mean_hearsay_memories": 0,
+      "mean_knowledge_rows": 13,
+      "mean_events": 178,
+      "mean_hops": 0.0,
+      "max_hops": 0,
+      "mean_confidence": 0.0,
+      "mean_promises_created": 0.0,
+      "mean_promises_fulfilled": 0.0,
+      "mean_promises_broken": 0
+    }
+  },
+  "runs": [
+    {
+      "scenario": "independent_intelligence",
+      "mode": "no_comm",
+      "seed": 42,
+      "days": 2,
+      "sim_min_start": 540,
+      "sim_min_end": 3420,
+      "conversations": 0,
+      "promises_created": 0,
+      "promises_fulfilled": 0,
+      "promises_broken": 0,
+      "machine_working": true,
+      "machine_repaired_at_sim_min": null,
+      "knowledge_rows": 13,
+      "knowledge_transfers": [],
+      "hearsay_memories": 0,
+      "event_count": 177,
+      "player_replies": [],
+      "assertion_results": [
+        {
+          "ok": true,
+          "detail": "object hospital_supply_machine working=True repaired_at=None",
+          "assertion": {
+            "type": "object_working",
+            "object_id": "hospital_supply_machine"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "independent_intelligence",
+      "mode": "no_comm",
+      "seed": 43,
+      "days": 2,
+      "sim_min_start": 540,
+      "sim_min_end": 3420,
+      "conversations": 0,
+      "promises_created": 0,
+      "promises_fulfilled": 0,
+      "promises_broken": 0,
+      "machine_working": true,
+      "machine_repaired_at_sim_min": null,
+      "knowledge_rows": 13,
+      "knowledge_transfers": [],
+      "hearsay_memories": 0,
+      "event_count": 177,
+      "player_replies": [],
+      "assertion_results": [
+        {
+          "ok": true,
+          "detail": "object hospital_supply_machine working=True repaired_at=None",
+          "assertion": {
+            "type": "object_working",
+            "object_id": "hospital_supply_machine"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "independent_intelligence",
+      "mode": "comm_no_memory",
+      "seed": 42,
+      "days": 2,
+      "sim_min_start": 540,
+      "sim_min_end": 3420,
+      "conversations": 32,
+      "promises_created": 0,
+      "promises_fulfilled": 0,
+      "promises_broken": 0,
+      "machine_working": true,
+      "machine_repaired_at_sim_min": null,
+      "knowledge_rows": 13,
+      "knowledge_transfers": [],
+      "hearsay_memories": 0,
+      "event_count": 205,
+      "player_replies": [],
+      "assertion_results": [
+        {
+          "ok": true,
+          "detail": "object hospital_supply_machine working=True repaired_at=None",
+          "assertion": {
+            "type": "object_working",
+            "object_id": "hospital_supply_machine"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "independent_intelligence",
+      "mode": "comm_no_memory",
+      "seed": 43,
+      "days": 2,
+      "sim_min_start": 540,
+      "sim_min_end": 3420,
+      "conversations": 32,
+      "promises_created": 0,
+      "promises_fulfilled": 0,
+      "promises_broken": 0,
+      "machine_working": true,
+      "machine_repaired_at_sim_min": null,
+      "knowledge_rows": 13,
+      "knowledge_transfers": [],
+      "hearsay_memories": 0,
+      "event_count": 205,
+      "player_replies": [],
+      "assertion_results": [
+        {
+          "ok": true,
+          "detail": "object hospital_supply_machine working=True repaired_at=None",
+          "assertion": {
+            "type": "object_working",
+            "object_id": "hospital_supply_machine"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "independent_intelligence",
+      "mode": "full",
+      "seed": 42,
+      "days": 2,
+      "sim_min_start": 540,
+      "sim_min_end": 3420,
+      "conversations": 59,
+      "promises_created": 0,
+      "promises_fulfilled": 0,
+      "promises_broken": 0,
+      "machine_working": true,
+      "machine_repaired_at_sim_min": null,
+      "knowledge_rows": 22,
+      "knowledge_transfers": [
+        {
+          "npc_id": "leo",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 780
+        },
+        {
+          "npc_id": "journalist_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 840
+        },
+        {
+          "npc_id": "mechanic_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 900
+        },
+        {
+          "npc_id": "sam",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1020
+        },
+        {
+          "npc_id": "teacher_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1080
+        },
+        {
+          "npc_id": "eli",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1140
+        },
+        {
+          "npc_id": "iris",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1140
+        },
+        {
+          "npc_id": "maya",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1200
+        },
+        {
+          "npc_id": "police_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "eli",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1200
+        }
+      ],
+      "hearsay_memories": 9,
+      "event_count": 232,
+      "player_replies": [],
+      "assertion_results": [
+        {
+          "ok": true,
+          "detail": "object hospital_supply_machine working=True repaired_at=None",
+          "assertion": {
+            "type": "object_working",
+            "object_id": "hospital_supply_machine"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "independent_intelligence",
+      "mode": "full",
+      "seed": 43,
+      "days": 2,
+      "sim_min_start": 540,
+      "sim_min_end": 3420,
+      "conversations": 59,
+      "promises_created": 0,
+      "promises_fulfilled": 0,
+      "promises_broken": 0,
+      "machine_working": true,
+      "machine_repaired_at_sim_min": null,
+      "knowledge_rows": 22,
+      "knowledge_transfers": [
+        {
+          "npc_id": "leo",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 780
+        },
+        {
+          "npc_id": "journalist_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 840
+        },
+        {
+          "npc_id": "mechanic_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 900
+        },
+        {
+          "npc_id": "sam",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1020
+        },
+        {
+          "npc_id": "teacher_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1080
+        },
+        {
+          "npc_id": "eli",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1140
+        },
+        {
+          "npc_id": "iris",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1140
+        },
+        {
+          "npc_id": "maya",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1200
+        },
+        {
+          "npc_id": "police_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "eli",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1200
+        }
+      ],
+      "hearsay_memories": 9,
+      "event_count": 232,
+      "player_replies": [],
+      "assertion_results": [
+        {
+          "ok": true,
+          "detail": "object hospital_supply_machine working=True repaired_at=None",
+          "assertion": {
+            "type": "object_working",
+            "object_id": "hospital_supply_machine"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "broken_machine",
+      "mode": "no_comm",
+      "seed": 42,
+      "days": 2,
+      "sim_min_start": 540,
+      "sim_min_end": 3420,
+      "conversations": 0,
+      "promises_created": 0,
+      "promises_fulfilled": 0,
+      "promises_broken": 0,
+      "machine_working": false,
+      "machine_repaired_at_sim_min": null,
+      "knowledge_rows": 13,
+      "knowledge_transfers": [],
+      "hearsay_memories": 0,
+      "event_count": 182,
+      "player_replies": [],
+      "assertion_results": [
+        {
+          "ok": false,
+          "detail": "knowledge_hearsay leo <- machine:hospital_supply_machine:broken: row=no source=None hops=None from=None confidence=None hearsay_memories=0",
+          "assertion": {
+            "type": "knowledge_hearsay",
+            "npc_id": "leo",
+            "fact_key": "machine:hospital_supply_machine:broken",
+            "min_hops": 1,
+            "memory_contains": "hospital supply machine"
+          }
+        },
+        {
+          "ok": false,
+          "detail": "promise repair:hospital_supply_machine -> [] (expected fulfilled)",
+          "assertion": {
+            "type": "promise_status",
+            "task_key": "repair:hospital_supply_machine",
+            "status": "fulfilled"
+          }
+        },
+        {
+          "ok": false,
+          "detail": "knowledge leo has machine:hospital_supply_machine:repaired (confidence=None, hops=None, source=None)",
+          "assertion": {
+            "type": "knowledge",
+            "npc_id": "leo",
+            "fact_key": "machine:hospital_supply_machine:repaired"
+          }
+        },
+        {
+          "ok": false,
+          "detail": "object hospital_supply_machine working=False repaired_at=None",
+          "assertion": {
+            "type": "object_working",
+            "object_id": "hospital_supply_machine"
+          }
+        }
+      ],
+      "passed": false
+    },
+    {
+      "scenario": "broken_machine",
+      "mode": "no_comm",
+      "seed": 43,
+      "days": 2,
+      "sim_min_start": 540,
+      "sim_min_end": 3420,
+      "conversations": 0,
+      "promises_created": 0,
+      "promises_fulfilled": 0,
+      "promises_broken": 0,
+      "machine_working": false,
+      "machine_repaired_at_sim_min": null,
+      "knowledge_rows": 13,
+      "knowledge_transfers": [],
+      "hearsay_memories": 0,
+      "event_count": 182,
+      "player_replies": [],
+      "assertion_results": [
+        {
+          "ok": false,
+          "detail": "knowledge_hearsay leo <- machine:hospital_supply_machine:broken: row=no source=None hops=None from=None confidence=None hearsay_memories=0",
+          "assertion": {
+            "type": "knowledge_hearsay",
+            "npc_id": "leo",
+            "fact_key": "machine:hospital_supply_machine:broken",
+            "min_hops": 1,
+            "memory_contains": "hospital supply machine"
+          }
+        },
+        {
+          "ok": false,
+          "detail": "promise repair:hospital_supply_machine -> [] (expected fulfilled)",
+          "assertion": {
+            "type": "promise_status",
+            "task_key": "repair:hospital_supply_machine",
+            "status": "fulfilled"
+          }
+        },
+        {
+          "ok": false,
+          "detail": "knowledge leo has machine:hospital_supply_machine:repaired (confidence=None, hops=None, source=None)",
+          "assertion": {
+            "type": "knowledge",
+            "npc_id": "leo",
+            "fact_key": "machine:hospital_supply_machine:repaired"
+          }
+        },
+        {
+          "ok": false,
+          "detail": "object hospital_supply_machine working=False repaired_at=None",
+          "assertion": {
+            "type": "object_working",
+            "object_id": "hospital_supply_machine"
+          }
+        }
+      ],
+      "passed": false
+    },
+    {
+      "scenario": "broken_machine",
+      "mode": "comm_no_memory",
+      "seed": 42,
+      "days": 2,
+      "sim_min_start": 540,
+      "sim_min_end": 3420,
+      "conversations": 40,
+      "promises_created": 0,
+      "promises_fulfilled": 0,
+      "promises_broken": 0,
+      "machine_working": false,
+      "machine_repaired_at_sim_min": null,
+      "knowledge_rows": 13,
+      "knowledge_transfers": [],
+      "hearsay_memories": 0,
+      "event_count": 217,
+      "player_replies": [],
+      "assertion_results": [
+        {
+          "ok": false,
+          "detail": "knowledge_hearsay leo <- machine:hospital_supply_machine:broken: row=no source=None hops=None from=None confidence=None hearsay_memories=0",
+          "assertion": {
+            "type": "knowledge_hearsay",
+            "npc_id": "leo",
+            "fact_key": "machine:hospital_supply_machine:broken",
+            "min_hops": 1,
+            "memory_contains": "hospital supply machine"
+          }
+        },
+        {
+          "ok": false,
+          "detail": "promise repair:hospital_supply_machine -> [] (expected fulfilled)",
+          "assertion": {
+            "type": "promise_status",
+            "task_key": "repair:hospital_supply_machine",
+            "status": "fulfilled"
+          }
+        },
+        {
+          "ok": false,
+          "detail": "knowledge leo has machine:hospital_supply_machine:repaired (confidence=None, hops=None, source=None)",
+          "assertion": {
+            "type": "knowledge",
+            "npc_id": "leo",
+            "fact_key": "machine:hospital_supply_machine:repaired"
+          }
+        },
+        {
+          "ok": false,
+          "detail": "object hospital_supply_machine working=False repaired_at=None",
+          "assertion": {
+            "type": "object_working",
+            "object_id": "hospital_supply_machine"
+          }
+        }
+      ],
+      "passed": false
+    },
+    {
+      "scenario": "broken_machine",
+      "mode": "comm_no_memory",
+      "seed": 43,
+      "days": 2,
+      "sim_min_start": 540,
+      "sim_min_end": 3420,
+      "conversations": 40,
+      "promises_created": 0,
+      "promises_fulfilled": 0,
+      "promises_broken": 0,
+      "machine_working": false,
+      "machine_repaired_at_sim_min": null,
+      "knowledge_rows": 13,
+      "knowledge_transfers": [],
+      "hearsay_memories": 0,
+      "event_count": 217,
+      "player_replies": [],
+      "assertion_results": [
+        {
+          "ok": false,
+          "detail": "knowledge_hearsay leo <- machine:hospital_supply_machine:broken: row=no source=None hops=None from=None confidence=None hearsay_memories=0",
+          "assertion": {
+            "type": "knowledge_hearsay",
+            "npc_id": "leo",
+            "fact_key": "machine:hospital_supply_machine:broken",
+            "min_hops": 1,
+            "memory_contains": "hospital supply machine"
+          }
+        },
+        {
+          "ok": false,
+          "detail": "promise repair:hospital_supply_machine -> [] (expected fulfilled)",
+          "assertion": {
+            "type": "promise_status",
+            "task_key": "repair:hospital_supply_machine",
+            "status": "fulfilled"
+          }
+        },
+        {
+          "ok": false,
+          "detail": "knowledge leo has machine:hospital_supply_machine:repaired (confidence=None, hops=None, source=None)",
+          "assertion": {
+            "type": "knowledge",
+            "npc_id": "leo",
+            "fact_key": "machine:hospital_supply_machine:repaired"
+          }
+        },
+        {
+          "ok": false,
+          "detail": "object hospital_supply_machine working=False repaired_at=None",
+          "assertion": {
+            "type": "object_working",
+            "object_id": "hospital_supply_machine"
+          }
+        }
+      ],
+      "passed": false
+    },
+    {
+      "scenario": "broken_machine",
+      "mode": "full",
+      "seed": 42,
+      "days": 2,
+      "sim_min_start": 540,
+      "sim_min_end": 3420,
+      "conversations": 92,
+      "promises_created": 1,
+      "promises_fulfilled": 1,
+      "promises_broken": 0,
+      "machine_working": true,
+      "machine_repaired_at_sim_min": 750,
+      "knowledge_rows": 37,
+      "knowledge_transfers": [
+        {
+          "npc_id": "leo",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 750
+        },
+        {
+          "npc_id": "journalist_01",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 780
+        },
+        {
+          "npc_id": "mechanic_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 780
+        },
+        {
+          "npc_id": "journalist_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 960
+        },
+        {
+          "npc_id": "sam",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1020
+        },
+        {
+          "npc_id": "teacher_01",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1050
+        },
+        {
+          "npc_id": "journalist_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 1110
+        },
+        {
+          "npc_id": "iris",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "mechanic_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1110
+        },
+        {
+          "npc_id": "doctor_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 1140
+        },
+        {
+          "npc_id": "eli",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1140
+        },
+        {
+          "npc_id": "maya",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1170
+        },
+        {
+          "npc_id": "police_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1170
+        },
+        {
+          "npc_id": "maya",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 1200
+        },
+        {
+          "npc_id": "sam",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1200
+        },
+        {
+          "npc_id": "sam",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 1230
+        },
+        {
+          "npc_id": "teacher_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1230
+        },
+        {
+          "npc_id": "teacher_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "eli",
+          "hops": 3,
+          "confidence": 0.5834,
+          "learned_sim_min": 1260
+        },
+        {
+          "npc_id": "iris",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1260
+        },
+        {
+          "npc_id": "leo",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1290
+        },
+        {
+          "npc_id": "police_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1290
+        },
+        {
+          "npc_id": "mechanic_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1320
+        },
+        {
+          "npc_id": "eli",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "maya",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1320
+        }
+      ],
+      "hearsay_memories": 22,
+      "event_count": 278,
+      "player_replies": [],
+      "assertion_results": [
+        {
+          "ok": true,
+          "detail": "knowledge_hearsay leo <- machine:hospital_supply_machine:broken: row=yes source=hearsay hops=1 from=doctor_01 confidence=0.8075 hearsay_memories=2",
+          "assertion": {
+            "type": "knowledge_hearsay",
+            "npc_id": "leo",
+            "fact_key": "machine:hospital_supply_machine:broken",
+            "min_hops": 1,
+            "memory_contains": "hospital supply machine"
+          }
+        },
+        {
+          "ok": true,
+          "detail": "promise repair:hospital_supply_machine -> ['fulfilled'] (expected fulfilled)",
+          "assertion": {
+            "type": "promise_status",
+            "task_key": "repair:hospital_supply_machine",
+            "status": "fulfilled"
+          }
+        },
+        {
+          "ok": true,
+          "detail": "knowledge leo has machine:hospital_supply_machine:repaired (confidence=0.95, hops=0, source=observation)",
+          "assertion": {
+            "type": "knowledge",
+            "npc_id": "leo",
+            "fact_key": "machine:hospital_supply_machine:repaired"
+          }
+        },
+        {
+          "ok": true,
+          "detail": "object hospital_supply_machine working=True repaired_at=750",
+          "assertion": {
+            "type": "object_working",
+            "object_id": "hospital_supply_machine"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "broken_machine",
+      "mode": "full",
+      "seed": 43,
+      "days": 2,
+      "sim_min_start": 540,
+      "sim_min_end": 3420,
+      "conversations": 92,
+      "promises_created": 1,
+      "promises_fulfilled": 1,
+      "promises_broken": 0,
+      "machine_working": true,
+      "machine_repaired_at_sim_min": 750,
+      "knowledge_rows": 37,
+      "knowledge_transfers": [
+        {
+          "npc_id": "leo",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 750
+        },
+        {
+          "npc_id": "journalist_01",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 780
+        },
+        {
+          "npc_id": "mechanic_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 780
+        },
+        {
+          "npc_id": "journalist_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 960
+        },
+        {
+          "npc_id": "sam",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1020
+        },
+        {
+          "npc_id": "teacher_01",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1050
+        },
+        {
+          "npc_id": "journalist_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 1110
+        },
+        {
+          "npc_id": "iris",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "mechanic_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1110
+        },
+        {
+          "npc_id": "doctor_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 1140
+        },
+        {
+          "npc_id": "eli",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1140
+        },
+        {
+          "npc_id": "maya",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1170
+        },
+        {
+          "npc_id": "police_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1170
+        },
+        {
+          "npc_id": "maya",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 1200
+        },
+        {
+          "npc_id": "sam",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1200
+        },
+        {
+          "npc_id": "sam",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 1230
+        },
+        {
+          "npc_id": "teacher_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1230
+        },
+        {
+          "npc_id": "teacher_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "eli",
+          "hops": 3,
+          "confidence": 0.5834,
+          "learned_sim_min": 1260
+        },
+        {
+          "npc_id": "iris",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1260
+        },
+        {
+          "npc_id": "leo",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1290
+        },
+        {
+          "npc_id": "police_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1290
+        },
+        {
+          "npc_id": "mechanic_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1320
+        },
+        {
+          "npc_id": "eli",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "maya",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1320
+        }
+      ],
+      "hearsay_memories": 22,
+      "event_count": 278,
+      "player_replies": [],
+      "assertion_results": [
+        {
+          "ok": true,
+          "detail": "knowledge_hearsay leo <- machine:hospital_supply_machine:broken: row=yes source=hearsay hops=1 from=doctor_01 confidence=0.8075 hearsay_memories=2",
+          "assertion": {
+            "type": "knowledge_hearsay",
+            "npc_id": "leo",
+            "fact_key": "machine:hospital_supply_machine:broken",
+            "min_hops": 1,
+            "memory_contains": "hospital supply machine"
+          }
+        },
+        {
+          "ok": true,
+          "detail": "promise repair:hospital_supply_machine -> ['fulfilled'] (expected fulfilled)",
+          "assertion": {
+            "type": "promise_status",
+            "task_key": "repair:hospital_supply_machine",
+            "status": "fulfilled"
+          }
+        },
+        {
+          "ok": true,
+          "detail": "knowledge leo has machine:hospital_supply_machine:repaired (confidence=0.95, hops=0, source=observation)",
+          "assertion": {
+            "type": "knowledge",
+            "npc_id": "leo",
+            "fact_key": "machine:hospital_supply_machine:repaired"
+          }
+        },
+        {
+          "ok": true,
+          "detail": "object hospital_supply_machine working=True repaired_at=750",
+          "assertion": {
+            "type": "object_working",
+            "object_id": "hospital_supply_machine"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "player_engineer_rumor",
+      "mode": "no_comm",
+      "seed": 42,
+      "days": 2,
+      "sim_min_start": 540,
+      "sim_min_end": 3420,
+      "conversations": 0,
+      "promises_created": 0,
+      "promises_fulfilled": 0,
+      "promises_broken": 0,
+      "machine_working": true,
+      "machine_repaired_at_sim_min": null,
+      "knowledge_rows": 13,
+      "knowledge_transfers": [],
+      "hearsay_memories": 0,
+      "event_count": 178,
+      "player_replies": [
+        {
+          "npc_id": "maya",
+          "message": "Hi Maya! I am an engineer.",
+          "reply": "Hello! Good to see you around town.",
+          "learned_facts": [],
+          "sim_min": 540
+        },
+        {
+          "npc_id": "leo",
+          "message": "Hello Leo!",
+          "reply": "Hello! Good to see you around town.",
+          "learned_facts": [],
+          "sim_min": 1980
+        }
+      ],
+      "assertion_results": [
+        {
+          "ok": false,
+          "detail": "knowledge_hearsay leo <- player:is_engineer: row=no source=None hops=None from=None confidence=None hearsay_memories=0",
+          "assertion": {
+            "type": "knowledge_hearsay",
+            "npc_id": "leo",
+            "fact_key": "player:is_engineer",
+            "min_hops": 1,
+            "memory_contains": "engineer"
+          }
+        },
+        {
+          "ok": false,
+          "detail": "greeting leo contains 'engineer': ['Hello! Good to see you around town.']",
+          "assertion": {
+            "type": "greeting",
+            "npc_id": "leo",
+            "contains": "engineer"
+          }
+        }
+      ],
+      "passed": false
+    },
+    {
+      "scenario": "player_engineer_rumor",
+      "mode": "no_comm",
+      "seed": 43,
+      "days": 2,
+      "sim_min_start": 540,
+      "sim_min_end": 3420,
+      "conversations": 0,
+      "promises_created": 0,
+      "promises_fulfilled": 0,
+      "promises_broken": 0,
+      "machine_working": true,
+      "machine_repaired_at_sim_min": null,
+      "knowledge_rows": 13,
+      "knowledge_transfers": [],
+      "hearsay_memories": 0,
+      "event_count": 178,
+      "player_replies": [
+        {
+          "npc_id": "maya",
+          "message": "Hi Maya! I am an engineer.",
+          "reply": "Hello! Good to see you around town.",
+          "learned_facts": [],
+          "sim_min": 540
+        },
+        {
+          "npc_id": "leo",
+          "message": "Hello Leo!",
+          "reply": "Hello! Good to see you around town.",
+          "learned_facts": [],
+          "sim_min": 1980
+        }
+      ],
+      "assertion_results": [
+        {
+          "ok": false,
+          "detail": "knowledge_hearsay leo <- player:is_engineer: row=no source=None hops=None from=None confidence=None hearsay_memories=0",
+          "assertion": {
+            "type": "knowledge_hearsay",
+            "npc_id": "leo",
+            "fact_key": "player:is_engineer",
+            "min_hops": 1,
+            "memory_contains": "engineer"
+          }
+        },
+        {
+          "ok": false,
+          "detail": "greeting leo contains 'engineer': ['Hello! Good to see you around town.']",
+          "assertion": {
+            "type": "greeting",
+            "npc_id": "leo",
+            "contains": "engineer"
+          }
+        }
+      ],
+      "passed": false
+    },
+    {
+      "scenario": "player_engineer_rumor",
+      "mode": "comm_no_memory",
+      "seed": 42,
+      "days": 2,
+      "sim_min_start": 540,
+      "sim_min_end": 3420,
+      "conversations": 40,
+      "promises_created": 0,
+      "promises_fulfilled": 0,
+      "promises_broken": 0,
+      "machine_working": true,
+      "machine_repaired_at_sim_min": null,
+      "knowledge_rows": 13,
+      "knowledge_transfers": [],
+      "hearsay_memories": 0,
+      "event_count": 213,
+      "player_replies": [
+        {
+          "npc_id": "maya",
+          "message": "Hi Maya! I am an engineer.",
+          "reply": "Hello! Good to see you around town.",
+          "learned_facts": [],
+          "sim_min": 540
+        },
+        {
+          "npc_id": "leo",
+          "message": "Hello Leo!",
+          "reply": "Hello! Good to see you around town.",
+          "learned_facts": [],
+          "sim_min": 1980
+        }
+      ],
+      "assertion_results": [
+        {
+          "ok": false,
+          "detail": "knowledge_hearsay leo <- player:is_engineer: row=no source=None hops=None from=None confidence=None hearsay_memories=0",
+          "assertion": {
+            "type": "knowledge_hearsay",
+            "npc_id": "leo",
+            "fact_key": "player:is_engineer",
+            "min_hops": 1,
+            "memory_contains": "engineer"
+          }
+        },
+        {
+          "ok": false,
+          "detail": "greeting leo contains 'engineer': ['Hello! Good to see you around town.']",
+          "assertion": {
+            "type": "greeting",
+            "npc_id": "leo",
+            "contains": "engineer"
+          }
+        }
+      ],
+      "passed": false
+    },
+    {
+      "scenario": "player_engineer_rumor",
+      "mode": "comm_no_memory",
+      "seed": 43,
+      "days": 2,
+      "sim_min_start": 540,
+      "sim_min_end": 3420,
+      "conversations": 40,
+      "promises_created": 0,
+      "promises_fulfilled": 0,
+      "promises_broken": 0,
+      "machine_working": true,
+      "machine_repaired_at_sim_min": null,
+      "knowledge_rows": 13,
+      "knowledge_transfers": [],
+      "hearsay_memories": 0,
+      "event_count": 213,
+      "player_replies": [
+        {
+          "npc_id": "maya",
+          "message": "Hi Maya! I am an engineer.",
+          "reply": "Hello! Good to see you around town.",
+          "learned_facts": [],
+          "sim_min": 540
+        },
+        {
+          "npc_id": "leo",
+          "message": "Hello Leo!",
+          "reply": "Hello! Good to see you around town.",
+          "learned_facts": [],
+          "sim_min": 1980
+        }
+      ],
+      "assertion_results": [
+        {
+          "ok": false,
+          "detail": "knowledge_hearsay leo <- player:is_engineer: row=no source=None hops=None from=None confidence=None hearsay_memories=0",
+          "assertion": {
+            "type": "knowledge_hearsay",
+            "npc_id": "leo",
+            "fact_key": "player:is_engineer",
+            "min_hops": 1,
+            "memory_contains": "engineer"
+          }
+        },
+        {
+          "ok": false,
+          "detail": "greeting leo contains 'engineer': ['Hello! Good to see you around town.']",
+          "assertion": {
+            "type": "greeting",
+            "npc_id": "leo",
+            "contains": "engineer"
+          }
+        }
+      ],
+      "passed": false
+    },
+    {
+      "scenario": "player_engineer_rumor",
+      "mode": "full",
+      "seed": 42,
+      "days": 2,
+      "sim_min_start": 540,
+      "sim_min_end": 3420,
+      "conversations": 94,
+      "promises_created": 0,
+      "promises_fulfilled": 0,
+      "promises_broken": 0,
+      "machine_working": true,
+      "machine_repaired_at_sim_min": null,
+      "knowledge_rows": 32,
+      "knowledge_transfers": [
+        {
+          "npc_id": "maya",
+          "fact_key": "player:is_engineer",
+          "source_type": "player",
+          "source_npc_id": null,
+          "hops": 0,
+          "confidence": 0.95,
+          "learned_sim_min": 540
+        },
+        {
+          "npc_id": "police_01",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "maya",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 720
+        },
+        {
+          "npc_id": "leo",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 750
+        },
+        {
+          "npc_id": "iris",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "maya",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 750
+        },
+        {
+          "npc_id": "iris",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 780
+        },
+        {
+          "npc_id": "maya",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 780
+        },
+        {
+          "npc_id": "journalist_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 810
+        },
+        {
+          "npc_id": "mechanic_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 810
+        },
+        {
+          "npc_id": "eli",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "police_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 840
+        },
+        {
+          "npc_id": "sam",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1020
+        },
+        {
+          "npc_id": "teacher_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1050
+        },
+        {
+          "npc_id": "journalist_01",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "iris",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1110
+        },
+        {
+          "npc_id": "eli",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1140
+        },
+        {
+          "npc_id": "police_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1140
+        },
+        {
+          "npc_id": "doctor_01",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "iris",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1170
+        },
+        {
+          "npc_id": "leo",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "eli",
+          "hops": 3,
+          "confidence": 0.5834,
+          "learned_sim_min": 1170
+        },
+        {
+          "npc_id": "mechanic_01",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 3,
+          "confidence": 0.5834,
+          "learned_sim_min": 1200
+        },
+        {
+          "npc_id": "sam",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "eli",
+          "hops": 3,
+          "confidence": 0.5834,
+          "learned_sim_min": 1200
+        },
+        {
+          "npc_id": "teacher_01",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 3,
+          "confidence": 0.5834,
+          "learned_sim_min": 1230
+        }
+      ],
+      "hearsay_memories": 18,
+      "event_count": 267,
+      "player_replies": [
+        {
+          "npc_id": "maya",
+          "message": "Hi Maya! I am an engineer.",
+          "reply": "Hello! Good to see you around town. By the way, I heard you're our town engineer \u2014 good to have you here.",
+          "learned_facts": [
+            "player:is_engineer"
+          ],
+          "sim_min": 540
+        },
+        {
+          "npc_id": "leo",
+          "message": "Hello Leo!",
+          "reply": "Hello! Good to see you around town. By the way, I heard you're an engineer too \u2014 good to meet a fellow engineer.",
+          "learned_facts": [],
+          "sim_min": 1980
+        }
+      ],
+      "assertion_results": [
+        {
+          "ok": true,
+          "detail": "knowledge_hearsay leo <- player:is_engineer: row=yes source=hearsay hops=3 from=eli confidence=0.5834 hearsay_memories=2",
+          "assertion": {
+            "type": "knowledge_hearsay",
+            "npc_id": "leo",
+            "fact_key": "player:is_engineer",
+            "min_hops": 1,
+            "memory_contains": "engineer"
+          }
+        },
+        {
+          "ok": true,
+          "detail": "greeting leo contains 'engineer': [\"Hello! Good to see you around town. By the way, I heard you're an engineer too \u2014 good to meet a fellow engineer.\"]",
+          "assertion": {
+            "type": "greeting",
+            "npc_id": "leo",
+            "contains": "engineer"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "player_engineer_rumor",
+      "mode": "full",
+      "seed": 43,
+      "days": 2,
+      "sim_min_start": 540,
+      "sim_min_end": 3420,
+      "conversations": 94,
+      "promises_created": 0,
+      "promises_fulfilled": 0,
+      "promises_broken": 0,
+      "machine_working": true,
+      "machine_repaired_at_sim_min": null,
+      "knowledge_rows": 32,
+      "knowledge_transfers": [
+        {
+          "npc_id": "maya",
+          "fact_key": "player:is_engineer",
+          "source_type": "player",
+          "source_npc_id": null,
+          "hops": 0,
+          "confidence": 0.95,
+          "learned_sim_min": 540
+        },
+        {
+          "npc_id": "police_01",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "maya",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 720
+        },
+        {
+          "npc_id": "leo",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 750
+        },
+        {
+          "npc_id": "iris",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "maya",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 750
+        },
+        {
+          "npc_id": "iris",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 780
+        },
+        {
+          "npc_id": "maya",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 780
+        },
+        {
+          "npc_id": "journalist_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 810
+        },
+        {
+          "npc_id": "mechanic_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 810
+        },
+        {
+          "npc_id": "eli",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "police_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 840
+        },
+        {
+          "npc_id": "sam",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1020
+        },
+        {
+          "npc_id": "teacher_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1050
+        },
+        {
+          "npc_id": "journalist_01",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "iris",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1110
+        },
+        {
+          "npc_id": "eli",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1140
+        },
+        {
+          "npc_id": "police_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1140
+        },
+        {
+          "npc_id": "doctor_01",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "iris",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1170
+        },
+        {
+          "npc_id": "leo",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "eli",
+          "hops": 3,
+          "confidence": 0.5834,
+          "learned_sim_min": 1170
+        },
+        {
+          "npc_id": "mechanic_01",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 3,
+          "confidence": 0.5834,
+          "learned_sim_min": 1200
+        },
+        {
+          "npc_id": "sam",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "eli",
+          "hops": 3,
+          "confidence": 0.5834,
+          "learned_sim_min": 1200
+        },
+        {
+          "npc_id": "teacher_01",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 3,
+          "confidence": 0.5834,
+          "learned_sim_min": 1230
+        }
+      ],
+      "hearsay_memories": 18,
+      "event_count": 267,
+      "player_replies": [
+        {
+          "npc_id": "maya",
+          "message": "Hi Maya! I am an engineer.",
+          "reply": "Hello! Good to see you around town. By the way, I heard you're our town engineer \u2014 good to have you here.",
+          "learned_facts": [
+            "player:is_engineer"
+          ],
+          "sim_min": 540
+        },
+        {
+          "npc_id": "leo",
+          "message": "Hello Leo!",
+          "reply": "Hello! Good to see you around town. By the way, I heard you're an engineer too \u2014 good to meet a fellow engineer.",
+          "learned_facts": [],
+          "sim_min": 1980
+        }
+      ],
+      "assertion_results": [
+        {
+          "ok": true,
+          "detail": "knowledge_hearsay leo <- player:is_engineer: row=yes source=hearsay hops=3 from=eli confidence=0.5834 hearsay_memories=2",
+          "assertion": {
+            "type": "knowledge_hearsay",
+            "npc_id": "leo",
+            "fact_key": "player:is_engineer",
+            "min_hops": 1,
+            "memory_contains": "engineer"
+          }
+        },
+        {
+          "ok": true,
+          "detail": "greeting leo contains 'engineer': [\"Hello! Good to see you around town. By the way, I heard you're an engineer too \u2014 good to meet a fellow engineer.\"]",
+          "assertion": {
+            "type": "greeting",
+            "npc_id": "leo",
+            "contains": "engineer"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "behavioural_evolution",
+      "mode": "no_comm",
+      "seed": 42,
+      "days": 4,
+      "sim_min_start": 540,
+      "sim_min_end": 6300,
+      "conversations": 0,
+      "promises_created": 0,
+      "promises_fulfilled": 0,
+      "promises_broken": 0,
+      "machine_working": false,
+      "machine_repaired_at_sim_min": null,
+      "knowledge_rows": 13,
+      "knowledge_transfers": [],
+      "hearsay_memories": 0,
+      "event_count": 353,
+      "player_replies": [
+        {
+          "npc_id": "maya",
+          "message": "Hi Maya! I am an engineer.",
+          "reply": "Hello! Good to see you around town.",
+          "learned_facts": [],
+          "sim_min": 1980
+        },
+        {
+          "npc_id": "leo",
+          "message": "Hello Leo!",
+          "reply": "Hello! Good to see you around town.",
+          "learned_facts": [],
+          "sim_min": 3420
+        }
+      ],
+      "assertion_results": [
+        {
+          "ok": false,
+          "detail": "object hospital_supply_machine working=False repaired_at=None",
+          "assertion": {
+            "type": "object_working",
+            "object_id": "hospital_supply_machine"
+          }
+        },
+        {
+          "ok": false,
+          "detail": "knowledge_hearsay leo <- player:is_engineer: row=no source=None hops=None from=None confidence=None hearsay_memories=0",
+          "assertion": {
+            "type": "knowledge_hearsay",
+            "npc_id": "leo",
+            "fact_key": "player:is_engineer",
+            "min_hops": 1,
+            "memory_contains": "engineer"
+          }
+        }
+      ],
+      "passed": false
+    },
+    {
+      "scenario": "behavioural_evolution",
+      "mode": "no_comm",
+      "seed": 43,
+      "days": 4,
+      "sim_min_start": 540,
+      "sim_min_end": 6300,
+      "conversations": 0,
+      "promises_created": 0,
+      "promises_fulfilled": 0,
+      "promises_broken": 0,
+      "machine_working": false,
+      "machine_repaired_at_sim_min": null,
+      "knowledge_rows": 13,
+      "knowledge_transfers": [],
+      "hearsay_memories": 0,
+      "event_count": 353,
+      "player_replies": [
+        {
+          "npc_id": "maya",
+          "message": "Hi Maya! I am an engineer.",
+          "reply": "Hello! Good to see you around town.",
+          "learned_facts": [],
+          "sim_min": 1980
+        },
+        {
+          "npc_id": "leo",
+          "message": "Hello Leo!",
+          "reply": "Hello! Good to see you around town.",
+          "learned_facts": [],
+          "sim_min": 3420
+        }
+      ],
+      "assertion_results": [
+        {
+          "ok": false,
+          "detail": "object hospital_supply_machine working=False repaired_at=None",
+          "assertion": {
+            "type": "object_working",
+            "object_id": "hospital_supply_machine"
+          }
+        },
+        {
+          "ok": false,
+          "detail": "knowledge_hearsay leo <- player:is_engineer: row=no source=None hops=None from=None confidence=None hearsay_memories=0",
+          "assertion": {
+            "type": "knowledge_hearsay",
+            "npc_id": "leo",
+            "fact_key": "player:is_engineer",
+            "min_hops": 1,
+            "memory_contains": "engineer"
+          }
+        }
+      ],
+      "passed": false
+    },
+    {
+      "scenario": "behavioural_evolution",
+      "mode": "comm_no_memory",
+      "seed": 42,
+      "days": 4,
+      "sim_min_start": 540,
+      "sim_min_end": 6300,
+      "conversations": 60,
+      "promises_created": 0,
+      "promises_fulfilled": 0,
+      "promises_broken": 0,
+      "machine_working": false,
+      "machine_repaired_at_sim_min": null,
+      "knowledge_rows": 13,
+      "knowledge_transfers": [],
+      "hearsay_memories": 0,
+      "event_count": 409,
+      "player_replies": [
+        {
+          "npc_id": "maya",
+          "message": "Hi Maya! I am an engineer.",
+          "reply": "Hello! Good to see you around town.",
+          "learned_facts": [],
+          "sim_min": 1980
+        },
+        {
+          "npc_id": "leo",
+          "message": "Hello Leo!",
+          "reply": "Hello! Good to see you around town.",
+          "learned_facts": [],
+          "sim_min": 3420
+        }
+      ],
+      "assertion_results": [
+        {
+          "ok": false,
+          "detail": "object hospital_supply_machine working=False repaired_at=None",
+          "assertion": {
+            "type": "object_working",
+            "object_id": "hospital_supply_machine"
+          }
+        },
+        {
+          "ok": false,
+          "detail": "knowledge_hearsay leo <- player:is_engineer: row=no source=None hops=None from=None confidence=None hearsay_memories=0",
+          "assertion": {
+            "type": "knowledge_hearsay",
+            "npc_id": "leo",
+            "fact_key": "player:is_engineer",
+            "min_hops": 1,
+            "memory_contains": "engineer"
+          }
+        }
+      ],
+      "passed": false
+    },
+    {
+      "scenario": "behavioural_evolution",
+      "mode": "comm_no_memory",
+      "seed": 43,
+      "days": 4,
+      "sim_min_start": 540,
+      "sim_min_end": 6300,
+      "conversations": 60,
+      "promises_created": 0,
+      "promises_fulfilled": 0,
+      "promises_broken": 0,
+      "machine_working": false,
+      "machine_repaired_at_sim_min": null,
+      "knowledge_rows": 13,
+      "knowledge_transfers": [],
+      "hearsay_memories": 0,
+      "event_count": 409,
+      "player_replies": [
+        {
+          "npc_id": "maya",
+          "message": "Hi Maya! I am an engineer.",
+          "reply": "Hello! Good to see you around town.",
+          "learned_facts": [],
+          "sim_min": 1980
+        },
+        {
+          "npc_id": "leo",
+          "message": "Hello Leo!",
+          "reply": "Hello! Good to see you around town.",
+          "learned_facts": [],
+          "sim_min": 3420
+        }
+      ],
+      "assertion_results": [
+        {
+          "ok": false,
+          "detail": "object hospital_supply_machine working=False repaired_at=None",
+          "assertion": {
+            "type": "object_working",
+            "object_id": "hospital_supply_machine"
+          }
+        },
+        {
+          "ok": false,
+          "detail": "knowledge_hearsay leo <- player:is_engineer: row=no source=None hops=None from=None confidence=None hearsay_memories=0",
+          "assertion": {
+            "type": "knowledge_hearsay",
+            "npc_id": "leo",
+            "fact_key": "player:is_engineer",
+            "min_hops": 1,
+            "memory_contains": "engineer"
+          }
+        }
+      ],
+      "passed": false
+    },
+    {
+      "scenario": "behavioural_evolution",
+      "mode": "full",
+      "seed": 42,
+      "days": 4,
+      "sim_min_start": 540,
+      "sim_min_end": 6300,
+      "conversations": 117,
+      "promises_created": 1,
+      "promises_fulfilled": 1,
+      "promises_broken": 0,
+      "machine_working": true,
+      "machine_repaired_at_sim_min": 780,
+      "knowledge_rows": 50,
+      "knowledge_transfers": [
+        {
+          "npc_id": "leo",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 780
+        },
+        {
+          "npc_id": "journalist_01",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 840
+        },
+        {
+          "npc_id": "mechanic_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 900
+        },
+        {
+          "npc_id": "sam",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1020
+        },
+        {
+          "npc_id": "teacher_01",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1080
+        },
+        {
+          "npc_id": "doctor_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 1140
+        },
+        {
+          "npc_id": "eli",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1140
+        },
+        {
+          "npc_id": "eli",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1200
+        },
+        {
+          "npc_id": "iris",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1200
+        },
+        {
+          "npc_id": "iris",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1260
+        },
+        {
+          "npc_id": "maya",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "eli",
+          "hops": 3,
+          "confidence": 0.5834,
+          "learned_sim_min": 1260
+        },
+        {
+          "npc_id": "police_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1320
+        },
+        {
+          "npc_id": "journalist_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 1320
+        },
+        {
+          "npc_id": "iris",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1860
+        },
+        {
+          "npc_id": "sam",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1860
+        },
+        {
+          "npc_id": "teacher_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "iris",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1920
+        },
+        {
+          "npc_id": "police_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1920
+        },
+        {
+          "npc_id": "sam",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "police_01",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1980
+        },
+        {
+          "npc_id": "maya",
+          "fact_key": "player:is_engineer",
+          "source_type": "player",
+          "source_npc_id": null,
+          "hops": 0,
+          "confidence": 0.95,
+          "learned_sim_min": 1980
+        },
+        {
+          "npc_id": "journalist_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "sam",
+          "hops": 3,
+          "confidence": 0.5527,
+          "learned_sim_min": 2040
+        },
+        {
+          "npc_id": "eli",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 2100
+        },
+        {
+          "npc_id": "teacher_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "iris",
+          "hops": 3,
+          "confidence": 0.5834,
+          "learned_sim_min": 2100
+        },
+        {
+          "npc_id": "police_01",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "maya",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 2160
+        },
+        {
+          "npc_id": "maya",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 2220
+        },
+        {
+          "npc_id": "leo",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "eli",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 2220
+        },
+        {
+          "npc_id": "eli",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "police_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 2280
+        },
+        {
+          "npc_id": "mechanic_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 3,
+          "confidence": 0.5527,
+          "learned_sim_min": 2340
+        },
+        {
+          "npc_id": "maya",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 2580
+        },
+        {
+          "npc_id": "iris",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "eli",
+          "hops": 3,
+          "confidence": 0.5834,
+          "learned_sim_min": 2580
+        },
+        {
+          "npc_id": "doctor_01",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "eli",
+          "hops": 3,
+          "confidence": 0.5834,
+          "learned_sim_min": 2640
+        },
+        {
+          "npc_id": "journalist_01",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "iris",
+          "hops": 4,
+          "confidence": 0.4959,
+          "learned_sim_min": 2640
+        },
+        {
+          "npc_id": "leo",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 5,
+          "confidence": 0.4215,
+          "learned_sim_min": 2700
+        },
+        {
+          "npc_id": "teacher_01",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "eli",
+          "hops": 3,
+          "confidence": 0.5834,
+          "learned_sim_min": 2700
+        },
+        {
+          "npc_id": "mechanic_01",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 5,
+          "confidence": 0.4215,
+          "learned_sim_min": 2760
+        },
+        {
+          "npc_id": "sam",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 5,
+          "confidence": 0.4215,
+          "learned_sim_min": 3300
+        }
+      ],
+      "hearsay_memories": 34,
+      "event_count": 473,
+      "player_replies": [
+        {
+          "npc_id": "maya",
+          "message": "Hi Maya! I am an engineer.",
+          "reply": "Hello! Good to see you around town. By the way, I heard you're our town engineer \u2014 good to have you here.",
+          "learned_facts": [
+            "player:is_engineer"
+          ],
+          "sim_min": 1980
+        },
+        {
+          "npc_id": "leo",
+          "message": "Hello Leo!",
+          "reply": "Hello! Good to see you around town. By the way, I heard you're an engineer too \u2014 good to meet a fellow engineer.",
+          "learned_facts": [],
+          "sim_min": 3420
+        }
+      ],
+      "assertion_results": [
+        {
+          "ok": true,
+          "detail": "object hospital_supply_machine working=True repaired_at=780",
+          "assertion": {
+            "type": "object_working",
+            "object_id": "hospital_supply_machine"
+          }
+        },
+        {
+          "ok": true,
+          "detail": "knowledge_hearsay leo <- player:is_engineer: row=yes source=hearsay hops=5 from=journalist_01 confidence=0.4215 hearsay_memories=3",
+          "assertion": {
+            "type": "knowledge_hearsay",
+            "npc_id": "leo",
+            "fact_key": "player:is_engineer",
+            "min_hops": 1,
+            "memory_contains": "engineer"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "behavioural_evolution",
+      "mode": "full",
+      "seed": 43,
+      "days": 4,
+      "sim_min_start": 540,
+      "sim_min_end": 6300,
+      "conversations": 117,
+      "promises_created": 1,
+      "promises_fulfilled": 1,
+      "promises_broken": 0,
+      "machine_working": true,
+      "machine_repaired_at_sim_min": 780,
+      "knowledge_rows": 50,
+      "knowledge_transfers": [
+        {
+          "npc_id": "leo",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 780
+        },
+        {
+          "npc_id": "journalist_01",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 840
+        },
+        {
+          "npc_id": "mechanic_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 900
+        },
+        {
+          "npc_id": "sam",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1020
+        },
+        {
+          "npc_id": "teacher_01",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1080
+        },
+        {
+          "npc_id": "doctor_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 1140
+        },
+        {
+          "npc_id": "eli",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1140
+        },
+        {
+          "npc_id": "eli",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1200
+        },
+        {
+          "npc_id": "iris",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1200
+        },
+        {
+          "npc_id": "iris",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1260
+        },
+        {
+          "npc_id": "maya",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "eli",
+          "hops": 3,
+          "confidence": 0.5834,
+          "learned_sim_min": 1260
+        },
+        {
+          "npc_id": "police_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1320
+        },
+        {
+          "npc_id": "journalist_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 1320
+        },
+        {
+          "npc_id": "iris",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1860
+        },
+        {
+          "npc_id": "sam",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1860
+        },
+        {
+          "npc_id": "teacher_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "iris",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1920
+        },
+        {
+          "npc_id": "police_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1920
+        },
+        {
+          "npc_id": "sam",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "police_01",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1980
+        },
+        {
+          "npc_id": "maya",
+          "fact_key": "player:is_engineer",
+          "source_type": "player",
+          "source_npc_id": null,
+          "hops": 0,
+          "confidence": 0.95,
+          "learned_sim_min": 1980
+        },
+        {
+          "npc_id": "journalist_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "sam",
+          "hops": 3,
+          "confidence": 0.5527,
+          "learned_sim_min": 2040
+        },
+        {
+          "npc_id": "eli",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 2100
+        },
+        {
+          "npc_id": "teacher_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "iris",
+          "hops": 3,
+          "confidence": 0.5834,
+          "learned_sim_min": 2100
+        },
+        {
+          "npc_id": "police_01",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "maya",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 2160
+        },
+        {
+          "npc_id": "maya",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 2220
+        },
+        {
+          "npc_id": "leo",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "eli",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 2220
+        },
+        {
+          "npc_id": "eli",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "police_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 2280
+        },
+        {
+          "npc_id": "mechanic_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 3,
+          "confidence": 0.5527,
+          "learned_sim_min": 2340
+        },
+        {
+          "npc_id": "maya",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 2580
+        },
+        {
+          "npc_id": "iris",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "eli",
+          "hops": 3,
+          "confidence": 0.5834,
+          "learned_sim_min": 2580
+        },
+        {
+          "npc_id": "doctor_01",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "eli",
+          "hops": 3,
+          "confidence": 0.5834,
+          "learned_sim_min": 2640
+        },
+        {
+          "npc_id": "journalist_01",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "iris",
+          "hops": 4,
+          "confidence": 0.4959,
+          "learned_sim_min": 2640
+        },
+        {
+          "npc_id": "leo",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 5,
+          "confidence": 0.4215,
+          "learned_sim_min": 2700
+        },
+        {
+          "npc_id": "teacher_01",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "eli",
+          "hops": 3,
+          "confidence": 0.5834,
+          "learned_sim_min": 2700
+        },
+        {
+          "npc_id": "mechanic_01",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 5,
+          "confidence": 0.4215,
+          "learned_sim_min": 2760
+        },
+        {
+          "npc_id": "sam",
+          "fact_key": "player:is_engineer",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 5,
+          "confidence": 0.4215,
+          "learned_sim_min": 3300
+        }
+      ],
+      "hearsay_memories": 34,
+      "event_count": 473,
+      "player_replies": [
+        {
+          "npc_id": "maya",
+          "message": "Hi Maya! I am an engineer.",
+          "reply": "Hello! Good to see you around town. By the way, I heard you're our town engineer \u2014 good to have you here.",
+          "learned_facts": [
+            "player:is_engineer"
+          ],
+          "sim_min": 1980
+        },
+        {
+          "npc_id": "leo",
+          "message": "Hello Leo!",
+          "reply": "Hello! Good to see you around town. By the way, I heard you're an engineer too \u2014 good to meet a fellow engineer.",
+          "learned_facts": [],
+          "sim_min": 3420
+        }
+      ],
+      "assertion_results": [
+        {
+          "ok": true,
+          "detail": "object hospital_supply_machine working=True repaired_at=780",
+          "assertion": {
+            "type": "object_working",
+            "object_id": "hospital_supply_machine"
+          }
+        },
+        {
+          "ok": true,
+          "detail": "knowledge_hearsay leo <- player:is_engineer: row=yes source=hearsay hops=5 from=journalist_01 confidence=0.4215 hearsay_memories=3",
+          "assertion": {
+            "type": "knowledge_hearsay",
+            "npc_id": "leo",
+            "fact_key": "player:is_engineer",
+            "min_hops": 1,
+            "memory_contains": "engineer"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "memory_ablation",
+      "mode": "no_comm",
+      "seed": 42,
+      "days": 2,
+      "sim_min_start": 540,
+      "sim_min_end": 3420,
+      "conversations": 0,
+      "promises_created": 0,
+      "promises_fulfilled": 0,
+      "promises_broken": 0,
+      "machine_working": false,
+      "machine_repaired_at_sim_min": null,
+      "knowledge_rows": 13,
+      "knowledge_transfers": [],
+      "hearsay_memories": 0,
+      "event_count": 182,
+      "player_replies": [],
+      "assertion_results": [
+        {
+          "ok": false,
+          "detail": "promise repair:hospital_supply_machine -> [] (expected fulfilled)",
+          "assertion": {
+            "type": "promise_status",
+            "task_key": "repair:hospital_supply_machine",
+            "status": "fulfilled"
+          }
+        },
+        {
+          "ok": false,
+          "detail": "object hospital_supply_machine working=False repaired_at=None",
+          "assertion": {
+            "type": "object_working",
+            "object_id": "hospital_supply_machine"
+          }
+        }
+      ],
+      "passed": false
+    },
+    {
+      "scenario": "memory_ablation",
+      "mode": "no_comm",
+      "seed": 43,
+      "days": 2,
+      "sim_min_start": 540,
+      "sim_min_end": 3420,
+      "conversations": 0,
+      "promises_created": 0,
+      "promises_fulfilled": 0,
+      "promises_broken": 0,
+      "machine_working": false,
+      "machine_repaired_at_sim_min": null,
+      "knowledge_rows": 13,
+      "knowledge_transfers": [],
+      "hearsay_memories": 0,
+      "event_count": 182,
+      "player_replies": [],
+      "assertion_results": [
+        {
+          "ok": false,
+          "detail": "promise repair:hospital_supply_machine -> [] (expected fulfilled)",
+          "assertion": {
+            "type": "promise_status",
+            "task_key": "repair:hospital_supply_machine",
+            "status": "fulfilled"
+          }
+        },
+        {
+          "ok": false,
+          "detail": "object hospital_supply_machine working=False repaired_at=None",
+          "assertion": {
+            "type": "object_working",
+            "object_id": "hospital_supply_machine"
+          }
+        }
+      ],
+      "passed": false
+    },
+    {
+      "scenario": "memory_ablation",
+      "mode": "comm_no_memory",
+      "seed": 42,
+      "days": 2,
+      "sim_min_start": 540,
+      "sim_min_end": 3420,
+      "conversations": 40,
+      "promises_created": 0,
+      "promises_fulfilled": 0,
+      "promises_broken": 0,
+      "machine_working": false,
+      "machine_repaired_at_sim_min": null,
+      "knowledge_rows": 13,
+      "knowledge_transfers": [],
+      "hearsay_memories": 0,
+      "event_count": 217,
+      "player_replies": [],
+      "assertion_results": [
+        {
+          "ok": false,
+          "detail": "promise repair:hospital_supply_machine -> [] (expected fulfilled)",
+          "assertion": {
+            "type": "promise_status",
+            "task_key": "repair:hospital_supply_machine",
+            "status": "fulfilled"
+          }
+        },
+        {
+          "ok": false,
+          "detail": "object hospital_supply_machine working=False repaired_at=None",
+          "assertion": {
+            "type": "object_working",
+            "object_id": "hospital_supply_machine"
+          }
+        }
+      ],
+      "passed": false
+    },
+    {
+      "scenario": "memory_ablation",
+      "mode": "comm_no_memory",
+      "seed": 43,
+      "days": 2,
+      "sim_min_start": 540,
+      "sim_min_end": 3420,
+      "conversations": 40,
+      "promises_created": 0,
+      "promises_fulfilled": 0,
+      "promises_broken": 0,
+      "machine_working": false,
+      "machine_repaired_at_sim_min": null,
+      "knowledge_rows": 13,
+      "knowledge_transfers": [],
+      "hearsay_memories": 0,
+      "event_count": 217,
+      "player_replies": [],
+      "assertion_results": [
+        {
+          "ok": false,
+          "detail": "promise repair:hospital_supply_machine -> [] (expected fulfilled)",
+          "assertion": {
+            "type": "promise_status",
+            "task_key": "repair:hospital_supply_machine",
+            "status": "fulfilled"
+          }
+        },
+        {
+          "ok": false,
+          "detail": "object hospital_supply_machine working=False repaired_at=None",
+          "assertion": {
+            "type": "object_working",
+            "object_id": "hospital_supply_machine"
+          }
+        }
+      ],
+      "passed": false
+    },
+    {
+      "scenario": "memory_ablation",
+      "mode": "full",
+      "seed": 42,
+      "days": 2,
+      "sim_min_start": 540,
+      "sim_min_end": 3420,
+      "conversations": 92,
+      "promises_created": 1,
+      "promises_fulfilled": 1,
+      "promises_broken": 0,
+      "machine_working": true,
+      "machine_repaired_at_sim_min": 750,
+      "knowledge_rows": 37,
+      "knowledge_transfers": [
+        {
+          "npc_id": "leo",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 750
+        },
+        {
+          "npc_id": "journalist_01",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 780
+        },
+        {
+          "npc_id": "mechanic_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 780
+        },
+        {
+          "npc_id": "journalist_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 960
+        },
+        {
+          "npc_id": "sam",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1020
+        },
+        {
+          "npc_id": "teacher_01",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1050
+        },
+        {
+          "npc_id": "journalist_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 1110
+        },
+        {
+          "npc_id": "iris",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "mechanic_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1110
+        },
+        {
+          "npc_id": "doctor_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 1140
+        },
+        {
+          "npc_id": "eli",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1140
+        },
+        {
+          "npc_id": "maya",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1170
+        },
+        {
+          "npc_id": "police_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1170
+        },
+        {
+          "npc_id": "maya",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 1200
+        },
+        {
+          "npc_id": "sam",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1200
+        },
+        {
+          "npc_id": "sam",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 1230
+        },
+        {
+          "npc_id": "teacher_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1230
+        },
+        {
+          "npc_id": "teacher_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "eli",
+          "hops": 3,
+          "confidence": 0.5834,
+          "learned_sim_min": 1260
+        },
+        {
+          "npc_id": "iris",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1260
+        },
+        {
+          "npc_id": "leo",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1290
+        },
+        {
+          "npc_id": "police_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1290
+        },
+        {
+          "npc_id": "mechanic_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1320
+        },
+        {
+          "npc_id": "eli",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "maya",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1320
+        }
+      ],
+      "hearsay_memories": 22,
+      "event_count": 278,
+      "player_replies": [],
+      "assertion_results": [
+        {
+          "ok": true,
+          "detail": "promise repair:hospital_supply_machine -> ['fulfilled'] (expected fulfilled)",
+          "assertion": {
+            "type": "promise_status",
+            "task_key": "repair:hospital_supply_machine",
+            "status": "fulfilled"
+          }
+        },
+        {
+          "ok": true,
+          "detail": "object hospital_supply_machine working=True repaired_at=750",
+          "assertion": {
+            "type": "object_working",
+            "object_id": "hospital_supply_machine"
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "memory_ablation",
+      "mode": "full",
+      "seed": 43,
+      "days": 2,
+      "sim_min_start": 540,
+      "sim_min_end": 3420,
+      "conversations": 92,
+      "promises_created": 1,
+      "promises_fulfilled": 1,
+      "promises_broken": 0,
+      "machine_working": true,
+      "machine_repaired_at_sim_min": 750,
+      "knowledge_rows": 37,
+      "knowledge_transfers": [
+        {
+          "npc_id": "leo",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 750
+        },
+        {
+          "npc_id": "journalist_01",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 780
+        },
+        {
+          "npc_id": "mechanic_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 780
+        },
+        {
+          "npc_id": "journalist_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 960
+        },
+        {
+          "npc_id": "sam",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1020
+        },
+        {
+          "npc_id": "teacher_01",
+          "fact_key": "machine:hospital_supply_machine:broken",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1050
+        },
+        {
+          "npc_id": "journalist_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 1110
+        },
+        {
+          "npc_id": "iris",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "mechanic_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1110
+        },
+        {
+          "npc_id": "doctor_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 1140
+        },
+        {
+          "npc_id": "eli",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1140
+        },
+        {
+          "npc_id": "maya",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1170
+        },
+        {
+          "npc_id": "police_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6864,
+          "learned_sim_min": 1170
+        },
+        {
+          "npc_id": "maya",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 1200
+        },
+        {
+          "npc_id": "sam",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1200
+        },
+        {
+          "npc_id": "sam",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "leo",
+          "hops": 1,
+          "confidence": 0.8075,
+          "learned_sim_min": 1230
+        },
+        {
+          "npc_id": "teacher_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1230
+        },
+        {
+          "npc_id": "teacher_01",
+          "fact_key": "machine:hospital_supply_machine:repaired",
+          "source_type": "hearsay",
+          "source_npc_id": "eli",
+          "hops": 3,
+          "confidence": 0.5834,
+          "learned_sim_min": 1260
+        },
+        {
+          "npc_id": "iris",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1260
+        },
+        {
+          "npc_id": "leo",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1290
+        },
+        {
+          "npc_id": "police_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "doctor_01",
+          "hops": 1,
+          "confidence": 0.765,
+          "learned_sim_min": 1290
+        },
+        {
+          "npc_id": "mechanic_01",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "journalist_01",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1320
+        },
+        {
+          "npc_id": "eli",
+          "fact_key": "problem:clinic_medicine_low",
+          "source_type": "hearsay",
+          "source_npc_id": "maya",
+          "hops": 2,
+          "confidence": 0.6502,
+          "learned_sim_min": 1320
+        }
+      ],
+      "hearsay_memories": 22,
+      "event_count": 278,
+      "player_replies": [],
+      "assertion_results": [
+        {
+          "ok": true,
+          "detail": "promise repair:hospital_supply_machine -> ['fulfilled'] (expected fulfilled)",
+          "assertion": {
+            "type": "promise_status",
+            "task_key": "repair:hospital_supply_machine",
+            "status": "fulfilled"
+          }
+        },
+        {
+          "ok": true,
+          "detail": "object hospital_supply_machine working=True repaired_at=750",
+          "assertion": {
+            "type": "object_working",
+            "object_id": "hospital_supply_machine"
+          }
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+scenario,mode,runs,pass_rate,task_completion_rate,info_transfer_rate,cooperation_rate,mean_conversations,mean_hearsay_memories,mean_knowledge_rows,mean_events,mean_hops,max_hops,mean_confidence,mean_promises_created,mean_promises_fulfilled,mean_promises_broken
+behavioural_evolution,comm_no_memory,2,0.0,0.0,0.0,0.0,60,0,13,409,0.0,0,0.0,0.0,0.0,0
+behavioural_evolution,full,2,1.0,1.0,1.0,1.0,117,34,50,473,2.17,5,0.6701,1.0,1.0,0
+behavioural_evolution,no_comm,2,0.0,0.0,0.0,0.0,0,0,13,353,0.0,0,0.0,0.0,0.0,0
+broken_machine,comm_no_memory,2,0.0,0.0,0.0,0.0,40,0,13,217,0.0,0,0.0,0.0,0.0,0
+broken_machine,full,2,1.0,1.0,1.0,1.0,92,22,37,278,1.45,3,0.7368,1.0,1.0,0
+broken_machine,no_comm,2,0.0,0.0,0.0,0.0,0,0,13,182,0.0,0,0.0,0.0,0.0,0
+independent_intelligence,comm_no_memory,2,1.0,1.0,0.0,0.0,32,0,13,205,0.0,0,0.0,0.0,0.0,0
+independent_intelligence,full,2,1.0,1.0,1.0,0.0,59,9,22,232,1.56,2,0.7012,0.0,0.0,0
+independent_intelligence,no_comm,2,1.0,1.0,0.0,0.0,0,0,13,177,0.0,0,0.0,0.0,0.0,0
+memory_ablation,comm_no_memory,2,0.0,0.0,0.0,0.0,40,0,13,217,0.0,0,0.0,0.0,0.0,0
+memory_ablation,full,2,1.0,1.0,1.0,1.0,92,22,37,278,1.45,3,0.7368,1.0,1.0,0
+memory_ablation,no_comm,2,0.0,0.0,0.0,0.0,0,0,13,182,0.0,0,0.0,0.0,0.0,0
+player_engineer_rumor,comm_no_memory,2,0.0,1.0,0.0,0.0,40,0,13,213,0.0,0,0.0,0.0,0.0,0
+player_engineer_rumor,full,2,1.0,1.0,1.0,0.0,94,18,32,267,1.79,3,0.6984,0.0,0.0,0
+player_engineer_rumor,no_comm,2,0.0,1.0,0.0,0.0,0,0,13,178,0.0,0,0.0,0.0,0.0,0

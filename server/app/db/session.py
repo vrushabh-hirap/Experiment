@@ -25,7 +25,10 @@ _REQUIRED_TABLES = (
     "llm_calls",
     "provider_usage",
     "runs",
+    "world_objects",
     "sim_meta",
+    "knowledge",
+    "promises",
 )
 
 

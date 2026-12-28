@@ -77,7 +77,7 @@ def test_health_endpoint(tmp_path, monkeypatch):
         body = resp.json()
         assert body["status"] == "ok"
         assert body["seeded"] is True
-        assert body["npcs"] == 6
+        assert body["npcs"] == 10
         assert body["db"]["ok"] is True
         assert body["db"]["schema_ready"] is True
         assert body["db"]["journal_mode"] == "wal"

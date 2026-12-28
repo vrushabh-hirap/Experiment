@@ -1,0 +1,24 @@
+name: player_engineer_rumor
+description: >
+  Player tells Maya "I am an engineer" on Day 1. Maya passes the fact to other
+  NPCs; by Day 2 the engineer Leo knows it secondhand and greets the player
+  accordingly. Without persistent communication the fact never reaches Leo.
+days: 2
+start_sim_min: 540
+tick_size_min: 30
+player_dialogues:
+  - at_min: 540
+    npc_id: maya
+    message: "Hi Maya! I am an engineer."
+  - at_min: 1980
+    npc_id: leo
+    message: "Hello Leo!"
+assertions:
+  - type: knowledge_hearsay
+    npc_id: leo
+    fact_key: "player:is_engineer"
+    min_hops: 1
+    memory_contains: "engineer"
+  - type: greeting
+    npc_id: leo
+    contains: "engineer"

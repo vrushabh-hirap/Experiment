@@ -2,9 +2,10 @@ clock:
   sim_speed: 10.0           # sim minutes per real second during play
   tick_interval_sec: 0.5
   max_offline_sim_min: 4320 # 3 sim days cap on restart catch-up
+  offline_tick_size_min: 30
 
 needs:
-  energy_decay_per_hour: 0.06
+  energy_decay_per_hour: 0.04           # keeps a full 07:00-23:00 waking schedule above urgent threshold
   hunger_rise_per_hour: 0.04
   social_decay_per_hour: 0.03
   energy_low_threshold: 0.25
@@ -32,3 +33,20 @@ brain:
   background_timeout_sec: 20.0
   max_prompt_tokens: 2000
   max_response_tokens: 600
+
+communication:
+  enabled: true
+  persistent_memory: true
+  use_llm: true
+  llm_for_small_talk: false
+  social_threshold: 0.80
+  pair_cooldown_min: 180
+  npc_cooldown_min: 20
+  max_active_pair_per_tick: 2
+  max_exchange_turns: 6
+  default_promise_due_min: 480
+  hearsay_decay: 0.85
+  hearsay_min_confidence: 0.20
+  max_hops: 5
+  meeting_radius_tiles: 8.0
+  beliefs_prompt_limit: 8
