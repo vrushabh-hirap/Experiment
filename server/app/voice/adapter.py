@@ -23,7 +23,7 @@ class TTSAudio:
 
 
 class VoiceAdapter:
-    """Adapter around the local voice backend (Kokoro TTS + faster-whisper STT)."""
+    """Adapter around the local voice backend (Kokoro TTS + TinyASR STT)."""
 
     def __init__(self, base_url: str | None = None, timeout_sec: float = 15.0) -> None:
         self._explicit_base_url = base_url

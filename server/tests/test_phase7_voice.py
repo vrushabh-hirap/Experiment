@@ -54,11 +54,11 @@ def test_voice_stt_and_tts_proxy_contract(tmp_path, monkeypatch):
 
     class _FakeVoiceAdapter:
         async def health(self):
-            return {"reachable": True, "ok": True, "provider": "kokoro", "stt_provider": "faster-whisper"}
+            return {"reachable": True, "ok": True, "provider": "kokoro", "stt_provider": "tinyasr"}
 
         async def transcribe_wav(self, wav_bytes: bytes):
             assert len(wav_bytes) >= 44
-            return {"text": "Hello Dr. Nora", "provider": "faster-whisper"}
+            return {"text": "Hello Dr. Nora", "provider": "tinyasr"}
 
         async def synthesize(self, *, text: str, voice_id: str, npc_id: str = "", speaking_rate: float = 1.0):
             assert text == "Hello back!"
